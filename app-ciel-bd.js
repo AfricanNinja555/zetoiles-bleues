@@ -100,7 +100,7 @@ function segmentDistance(x,y,a,b){
 function hit(x,y){
   let nearest=-1,distance=18;
   figures.forEach((f,i)=>{
-    for(const [a,b] of f.e){
+    for(const [a,b] of f.edges){
       const d=segmentDistance(x,y,points[i][a],points[i][b]);
       if(d<distance){distance=d;nearest=i;}
     }

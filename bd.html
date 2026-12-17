@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#193576">
+  <meta name="description" content="Découvrez Zétoiles bleues, la location de costumes et équipements pour enfants, dans une BD interactive.">
+  <title>Zétoiles bleues — La BD interactive</title>
+  <style>
+    @font-face{font-family:Manrope;src:url("fonts/Manrope_700Bold.ttf") format("truetype");font-weight:700;font-display:swap}
+    :root{--ink:#17254a;--blue:#0549cd;--sky:#a9d5ff;--yellow:#ffcc3b;--coral:#ff9f8e;--paper:#fff8e8;--white:#fffdf6;--line:3px solid var(--ink);--shadow:5px 5px 0 var(--ink)}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:1rem}
+    body{margin:0;color:var(--ink);background:var(--paper);font-family:Manrope,Arial,sans-serif;font-weight:700;line-height:1.55}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:radial-gradient(#17254a18 1px,transparent 1px);background-size:13px 13px}
+    button,input{font:inherit}
+    button,a{ -webkit-tap-highlight-color:transparent}
+    button{cursor:pointer;color:inherit}
+    a{color:inherit}
+    :focus-visible{outline:3px solid #e34e3c;outline-offset:4px}
+    .wrap{width:min(1380px,calc(100% - 64px));margin-inline:auto}
+    .mast{background:var(--blue);color:white;border-bottom:var(--line)}
+    .mast-inner{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-size:clamp(22px,2.4vw,34px);line-height:1;font-weight:700;letter-spacing:-.07em;font-style:italic;white-space:nowrap}
+    .brand svg{width:53px;height:42px;flex:none}
+    .nav{display:flex;gap:clamp(12px,2.4vw,36px);align-items:center;flex-wrap:wrap}
+    .nav a{font-size:14px;text-decoration:none;border-bottom:2px solid transparent;padding:8px 0}
+    .nav a:hover,.nav a:focus-visible{border-color:var(--yellow)}
+    .cover{margin-top:30px;display:grid;grid-template-columns: .78fr 1.65fr;border:var(--line);box-shadow:var(--shadow);overflow:hidden;background:var(--yellow)}
+    .cover-copy{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(22px,3vw,48px);background-image:radial-gradient(#17254a23 1.3px,transparent 1.4px);background-size:9px 9px}
+    .issue,.chapter{display:inline-block;background:var(--ink);color:white;padding:5px 10px;text-transform:uppercase;letter-spacing:.11em;font-size:11px;line-height:1.4}
+    h1,h2,h3,p{margin:0}
+    h1,h2,.display{font-family:Impact,Manrope,"Arial Black",Arial,sans-serif;font-weight:700;line-height:.98;letter-spacing:-.055em}
+    h1{font-size:clamp(43px,5.5vw,90px);color:var(--blue);text-transform:uppercase;margin:20px 0 16px;text-shadow:2px 2px 0 var(--white)}
+    .cover-copy p{font-size:clamp(15px,1.3vw,20px);max-width:31ch}
+    .jump,.action{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:var(--line);background:var(--blue);color:white;box-shadow:3px 3px 0 var(--ink);padding:11px 18px;text-decoration:none;font-weight:700;line-height:1.3;transition:transform .15s,box-shadow .15s}
+    .jump:hover,.action:hover{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+    .jump{margin-top:23px}
+    .cover-art{min-width:0;position:relative;background:var(--sky);border-left:var(--line)}
+    .cover-art img{width:100%;height:100%;min-height:360px;object-fit:cover;display:block}
+    .ribbon{position:absolute;right:13px;bottom:13px;background:var(--white);border:2px solid var(--ink);padding:5px 10px;font-size:11px;text-transform:uppercase;letter-spacing:.08em;transform:rotate(-2deg)}
+    section.block{margin-top:clamp(55px,7vw,100px)}
+    .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:22px;border-bottom:var(--line);padding-bottom:14px}
+    .section-head h2{font-size:clamp(33px,4.4vw,65px);margin-top:9px;color:var(--blue)}
+    .section-head>p{max-width:39ch;font-size:15px}
+    .selection{display:grid;grid-template-columns: .85fr 1.15fr;gap:22px;align-items:start}
+    .world-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .world-btn{border:var(--line);background:var(--white);display:flex;align-items:center;text-align:left;gap:9px;padding:12px 10px;min-height:72px;box-shadow:3px 3px 0 var(--ink);transition:transform .15s,background .15s}
+    .world-btn:hover,.world-btn.active,.world-btn:focus-visible{background:var(--yellow);transform:translate(-1px,-1px)}
+    .world-btn svg{width:38px;height:36px;flex:none;fill:var(--blue);stroke:var(--ink);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+    .world-btn small{display:block;font-size:10px;letter-spacing:.1em;line-height:1.2}
+    .world-btn strong{display:block;font-size:clamp(13px,1.3vw,18px);line-height:1.2}
+    .preview{border:var(--line);background:var(--white);box-shadow:var(--shadow);overflow:hidden}
+    .preview-visual,.detail-visual{position:relative;background:var(--ink);aspect-ratio:16/9;overflow:hidden}
+    .preview-visual img,.preview-visual video,.detail-visual img,.detail-visual video{width:100%;height:100%;object-fit:cover;display:block}
+    .preview-visual video{position:absolute;inset:0}
+    .preview-visual video[hidden]{display:none}
+    .preview-info{padding:17px 19px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .preview-info h3{font-size:clamp(23px,2.3vw,35px);line-height:1.1;letter-spacing:-.055em}
+    .eyeline{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:4px}
+    .preview-info .action{font-size:13px;white-space:nowrap;padding:9px 13px}
+    .film-layout{display:grid;grid-template-columns:1.4fr .6fr;gap:26px;align-items:center}
+    .film-box{border:var(--line);box-shadow:var(--shadow);background:var(--ink);overflow:hidden}
+    .film-box video{display:block;width:100%;aspect-ratio:16/9;background:var(--ink)}
+    .note-card{border:var(--line);background:var(--sky);padding:clamp(19px,2.3vw,35px);box-shadow:var(--shadow);position:relative}
+    .note-card:after{content:"";position:absolute;right:-3px;bottom:-3px;border-style:solid;border-width:0 0 23px 23px;border-color:transparent transparent var(--paper) var(--ink)}
+    .note-card h3{font-size:clamp(22px,2.2vw,34px);line-height:1.1;margin-bottom:12px}
+    .note-card p+p{margin-top:12px}
+    .caption{font-size:12px;margin:12px 0 0}
+    .story-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+    .panel{border:var(--line);background:var(--white);box-shadow:var(--shadow);overflow:hidden}
+    .panel-art{aspect-ratio:16/9;background-image:url("bd-planches.webp");background-size:200% 200%;background-repeat:no-repeat;border-bottom:var(--line)}
+    .p1{background-position:left top}.p2{background-position:right top}.p3{background-position:left bottom}.p4{background-position:right bottom}
+    .panel-copy{padding:16px 19px 20px}
+    .panel-copy h3{font-size:clamp(21px,2.2vw,32px);line-height:1.1;letter-spacing:-.05em;margin:4px 0 9px}
+    .bubble{display:inline-block;background:var(--yellow);border:2px solid var(--ink);border-radius:16px 16px 16px 3px;padding:4px 11px;font-size:14px;margin-bottom:10px}
+    .panel-copy p{font-size:15px}
+    .buyer{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    .buyer article{border:var(--line);padding:22px;background:var(--sky)}
+    .buyer article:nth-child(2){background:#ffe5ad}
+    .buyer h3{font-size:24px;line-height:1.15;margin-bottom:10px}
+    .buyer ul{padding-left:20px;margin:0}
+    .buyer li+li{margin-top:7px}
+    .objections{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px;align-items:start}
+    .objections details{border:2px solid var(--ink);background:var(--white);padding:12px 14px}
+    .objections summary{cursor:pointer;color:var(--blue)}
+    .objections p{font-size:14px;margin-top:9px}
+    .pilot{margin:32px 0 0;border:var(--line);box-shadow:var(--shadow);background:var(--blue);color:white;display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:clamp(20px,3vw,40px)}
+    .pilot h3{font-size:clamp(25px,3vw,43px);line-height:1.05;letter-spacing:-.05em;margin-bottom:12px}
+    .pilot .action{background:var(--yellow);color:var(--ink);margin-top:16px}
+    .estimate{background:var(--white);color:var(--ink);padding:18px;border:var(--line)}
+    .estimate h4{margin:0 0 9px;font-size:20px}
+    .estimate label{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:14px;margin-top:8px}
+    .estimate input{width:85px;min-width:65px;padding:5px;border:2px solid var(--ink);background:white;color:var(--ink)}
+    .result{border-top:2px solid var(--ink);margin-top:12px;padding-top:9px;font-size:17px;color:var(--blue)}
+    .fine{font-size:12px;line-height:1.4;margin-top:8px;font-weight:700}
+    footer{margin-top:70px;padding:22px 0;background:var(--ink);color:white;border-top:var(--line)}
+    footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px}
+    dialog{border:var(--line);box-shadow:var(--shadow);padding:0;background:var(--paper);color:var(--ink);width:min(890px,calc(100% - 32px));max-height:90vh;overflow:auto}
+    dialog::backdrop{background:#101a37c9}
+    .dialog-head{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--yellow);border-bottom:var(--line);gap:10px}
+    .dialog-head h2{font-size:clamp(25px,3vw,40px)}
+    .close{background:var(--white);border:2px solid var(--ink);font-size:22px;width:36px;height:36px;line-height:1}
+    .detail-visual video{object-fit:contain}
+    .detail-copy{padding:17px 20px}
+    .detail-copy p+p{margin-top:7px}
+    .pilot-dialog{width:min(520px,calc(100% - 32px))}
+    .pilot-body{padding:20px}
+    .pilot-body label{display:block;margin:10px 0}
+    .pilot-body .action{margin-top:10px}
+    .pilot-body output{display:block;margin-top:12px}
+    @media(max-width:850px){
+      .wrap{width:min(100% - 32px,1380px)}.cover{grid-template-columns:1fr 1.35fr}.cover-copy{padding:20px}
+      .cover-art img{min-height:300px}.selection,.film-layout{grid-template-columns:1fr}.preview{max-width:none}
+      .section-head{align-items:flex-start;flex-direction:column;gap:8px}.world-list{grid-template-columns:repeat(3,1fr)}
+    }
+    @media(max-width:620px){
+      .mast-inner{min-height:0;padding:12px 0;align-items:flex-start;flex-direction:column;gap:5px}.brand svg{width:42px;height:34px}
+      .nav{gap:20px}.nav a{font-size:13px;padding:4px 0}.cover{margin-top:16px;grid-template-columns:1fr}
+      .cover-art{border-left:0;border-top:var(--line);grid-row:1}.cover-art img{min-height:0;aspect-ratio:16/9}
+      .cover-copy{padding:20px}.cover-copy h1{margin:10px 0;font-size:clamp(42px,11vw,65px)}.jump{margin-top:13px}
+      .ribbon{font-size:9px;right:8px;bottom:8px}.world-list{grid-template-columns:1fr 1fr;gap:9px}
+      .world-btn{padding:8px;min-height:60px}.world-btn svg{width:28px;height:28px}
+      .preview-info{align-items:flex-start;flex-direction:column}.story-grid,.buyer,.pilot,.objections{grid-template-columns:1fr}
+      .story-grid,.buyer{gap:15px}.pilot{gap:16px}.section-head h2{font-size:38px}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+  </style>
+</head>
+<body>
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="star-mark" viewBox="0 0 56 42">
+      <path d="M2 12l15 4M1 22l16-2M6 32l13-8" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
+      <path d="M36 3l4 11 13 1-10 8 3 14-11-8-12 8 4-14-10-9 13-1z" fill="#ffcc3b" stroke="#17254a" stroke-width="2.3" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
+  <header class="mast">
+    <div class="wrap mast-inner">
+      <a class="brand" href="#couverture" aria-label="Zétoiles bleues, couverture">
+        <svg viewBox="0 0 56 42" aria-hidden="true"><use href="#star-mark"/></svg>Zétoiles bleues
+      </a>
+      <nav class="nav" aria-label="Sommaire">
+        <a href="#univers">Les univers</a><a href="#film">Le film</a><a href="#histoire">La BD</a><a href="#projet">Le projet</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="cover" id="couverture" aria-labelledby="titre">
+      <div class="cover-copy">
+        <span class="issue">BD interactive · N° 01</span>
+        <h1 id="titre">À chaque envie, un nouveau rôle.</h1>
+        <p>Costumes et équipements pour enfants, à louer au fil de leurs envies.</p>
+        <a class="jump" href="#univers">Explorer les univers <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="cover-art">
+        <img src="bd-couverture.webp" alt="À la fête, une jeune héroïne crée un bouclier étoilé, entourée d’un pirate et d’une magicienne.">
+        <span class="ribbon">Couverture</span>
+      </div>
+    </section>
+    <section class="block" id="univers" aria-labelledby="univers-titre">
+      <div class="section-head">
+        <div><span class="chapter">Planche 01</span><h2 id="univers-titre">Choisis ton univers</h2></div>
+        <p>Survole une étoile pour l’aperçu. Clique pour découvrir le costume et sa vidéo.</p>
+      </div>
+      <div class="selection">
+        <div class="world-list" id="world-list" aria-label="Les six univers"></div>
+        <article class="preview" aria-label="Aperçu de l’univers sélectionné">
+          <div class="preview-visual">
+            <img id="preview-image" alt="">
+            <video id="preview-video" muted playsinline loop preload="none" hidden></video>
+          </div>
+          <div class="preview-info">
+            <div><p class="eyeline" id="preview-style"></p><h3 id="preview-name"></h3></div>
+            <button type="button" class="action" id="open-preview">Voir l’univers →</button>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="block" id="film" aria-labelledby="film-titre">
+      <div class="section-head">
+        <div><span class="chapter">Planche 02</span><h2 id="film-titre">La fête prend vie</h2></div>
+        <p>Le fil narratif de la publicité, de l’arrivée à la fête au retour du costume.</p>
+      </div>
+      <div class="film-layout">
+        <div>
+          <div class="film-box">
+            <video controls playsinline preload="metadata" poster="bd-couverture.webp" aria-label="Animatique de la publicité">
+              <source src="bd-film-animatique.mp4" type="video/mp4">
+              Votre navigateur ne peut pas lire cette vidéo.
+            </video>
+          </div>
+          <p class="caption">Animatique de travail · 22,5 s · images fixes animées, sans voix ni musique.</p>
+        </div>
+        <aside class="note-card">
+          <h3>Le principe du film</h3>
+          <p>Les enfants arrivent à un anniversaire avec leurs parents. Les costumes ouvrent de nouveaux rôles et la cour devient leur terrain d’aventure.</p>
+          <p>La location permet de choisir une tenue pour l’occasion et de la rendre ensuite.</p>
+        </aside>
+      </div>
+    </section>
+    <section class="block" id="histoire" aria-labelledby="histoire-titre">
+      <div class="section-head">
+        <div><span class="chapter">Planche 03</span><h2 id="histoire-titre">Une histoire de location</h2></div>
+        <p>Quatre cases pour suivre le parcours proposé aux familles.</p>
+      </div>
+      <div class="story-grid">
+        <article class="panel">
+          <div class="panel-art p1" role="img" aria-label="Un parent et une enfant choisissent un costume sur un portant."></div>
+          <div class="panel-copy"><span class="bubble">« Je choisis celui-là ! »</span><h3>1. Choisir</h3><p>Une sélection de costumes et d’équipements selon l’envie, l’occasion et la taille de l’enfant.</p></div>
+        </article>
+        <article class="panel">
+          <div class="panel-art p2" role="img" aria-label="Une employée remet un costume dans un sac au parent."></div>
+          <div class="panel-copy"><span class="bubble">« On t’explique tout. »</span><h3>2. Emprunter</h3><p>Un retrait avec les informations utiles sur le contenu, la durée et les conditions de retour.</p></div>
+        </article>
+        <article class="panel">
+          <div class="panel-art p3" role="img" aria-label="Des enfants costumés jouent dans la cour d’une fête."></div>
+          <div class="panel-copy"><span class="bubble">« À moi de jouer ! »</span><h3>3. S’exprimer</h3><p>Anniversaire, vacances ou fête à thème, l’enfant explore un rôle et les parents adaptent la tenue à l’occasion.</p></div>
+        </article>
+        <article class="panel">
+          <div class="panel-art p4" role="img" aria-label="Le costume est rapporté au comptoir."></div>
+          <div class="panel-copy"><span class="bubble">« Et demain, un autre rôle. »</span><h3>4. Rendre</h3><p>Retour au comptoir selon les conditions prévues. L’état et la propreté sont contrôlés avant une nouvelle mise à disposition.</p></div>
+        </article>
+      </div>
+    </section>
+    <section class="block" id="projet" aria-labelledby="projet-titre">
+      <div class="section-head">
+        <div><span class="chapter">Planche 04</span><h2 id="projet-titre">Pourquoi Carrefour ?</h2></div>
+        <p>Une proposition à tester en centre commercial, avec des bénéfices à mesurer.</p>
+      </div>
+      <div class="buyer">
+        <article><h3>Pour les familles</h3><ul>
+          <li>Accéder à plusieurs rôles sans acheter chaque tenue.</li>
+          <li>Adapter le choix à un événement ou à une activité.</li>
+          <li>Découvrir le matériel avant un éventuel achat définitif.</li>
+        </ul></article>
+        <article><h3>Pour Carrefour</h3><ul>
+          <li>Créer un motif de visite et une animation renouvelable.</li>
+          <li>Orienter les familles intéressées vers les produits adaptés en magasin.</li>
+          <li>Tester un espace limité et suivre locations, retours et ventes associées.</li>
+        </ul></article>
+      </div>
+      <div class="objections">
+        <details><summary>Face à l’achat classique</summary><p>La location permet d’essayer un univers pour une occasion précise. Une famille qui souhaite garder un équipement peut ensuite découvrir les produits du magasin.</p></details>
+        <details><summary>Limiter le risque de lancement</summary><p>Commencer avec un assortiment court, un espace identifié et un protocole de retour. Ajuster les quantités selon la demande observée et les coûts d’entretien.</p></details>
+        <details><summary>Donner envie de revenir</summary><p>Renouveler les thèmes autour des fêtes et des vacances. Annoncer les dates et disponibilités réelles, puis mesurer les visites et les locations répétées.</p></details>
+      </div>
+      <div class="pilot">
+        <div>
+          <h3>Un premier test en magasin</h3>
+          <p>Proposition de pilote sur un site pendant quatre semaines. Valider le stock, le personnel, l’entretien et les conditions de retour avant lancement.</p>
+          <button type="button" class="action" id="pilot-open">Préparer la décision →</button>
+        </div>
+        <form class="estimate" id="estimate">
+          <h4>Estimation illustrative</h4>
+          <p class="fine">Modifiez ces hypothèses pour simuler un résultat sur 28 jours.</p>
+          <label>Locations par jour <input id="count" type="number" min="0" max="1000" value="8"></label>
+          <label>Marge par location (€) <input id="margin" type="number" min="0" max="10000" value="4"></label>
+          <label>Coûts fixes du test (€) <input id="cost" type="number" min="0" max="1000000" value="600"></label>
+          <div class="result" id="result" aria-live="polite"></div>
+          <p class="fine">Valeurs fictives. Inclure les coûts réels de personnel, d’entretien et de stock dans le chiffrage final.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap"><span>Zétoiles bleues · Projet étudiant B2B2C</span><a href="carte-originale.html">Ouvrir la carte céleste précédente</a><a href="#couverture">Retour en couverture ↑</a></div></footer>
+  <dialog id="world-dialog" aria-labelledby="detail-title">
+    <div class="dialog-head"><h2 id="detail-title"></h2><button class="close" type="button" id="detail-close" aria-label="Fermer">×</button></div>
+    <div class="detail-visual"><video id="detail-video" controls playsinline preload="none"></video></div>
+    <div class="detail-copy"><p class="eyeline" id="detail-style"></p><p id="detail-description"></p><p id="detail-kit"></p></div>
+  </dialog>
+  <dialog class="pilot-dialog" id="pilot-dialog" aria-labelledby="pilot-title">
+    <div class="dialog-head"><h2 id="pilot-title">Décision du pilote</h2><button class="close" id="pilot-close" type="button" aria-label="Fermer">×</button></div>
+    <div class="pilot-body">
+      <p>Choisissez une suite à discuter avec le directeur innovation.</p>
+      <label><input type="radio" name="decision" value="Étudier un pilote de quatre semaines sur un site" checked> Étudier le pilote</label>
+      <label><input type="radio" name="decision" value="Demander un devis et un plan opérationnel"> Demander un devis</label>
+      <label><input type="radio" name="decision" value="Revoir le périmètre et les conditions de retour"> Revoir le périmètre</label>
+      <button class="action" id="decision-save" type="button">Préparer le compte rendu</button>
+      <output id="decision-output" aria-live="polite"></output>
+    </div>
+  </dialog>
+  <script src="worlds.js?v=bd-1"></script>
+  <script>
+    const $ = id => document.getElementById(id);
+    let active = 0, previewTimer;
+    const worldList = $("world-list"), previewVideo = $("preview-video");
+    const star = '<svg viewBox="0 0 56 42" aria-hidden="true"><use href="#star-mark"/></svg>';
+    function stopPreview(){clearTimeout(previewTimer);previewVideo.pause();previewVideo.hidden=true;previewVideo.removeAttribute("src");previewVideo.load();}
+    function selectWorld(i, animate){
+      if(i<0||i>=worlds.length)return;
+      stopPreview();active=i;
+      const w=worlds[i];
+      $("preview-image").src=w.poster;$("preview-image").alt="Aperçu de "+w.name;
+      $("preview-name").textContent=w.name;$("preview-style").textContent=w.style;
+      [...worldList.children].forEach((b,j)=>{b.classList.toggle("active",i===j);b.setAttribute("aria-pressed",String(i===j));});
+      if(animate&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
+        previewTimer=setTimeout(()=>{if(active!==i)return;previewVideo.src=w.video;previewVideo.hidden=false;previewVideo.play().catch(()=>{previewVideo.hidden=true;});},400);
+      }
+    }
+    worlds.forEach((w,i)=>{
+      const b=document.createElement("button");b.type="button";b.className="world-btn";
+      b.innerHTML=star+"<span><small>UNIVERS "+String(i+1).padStart(2,"0")+"</small><strong></strong></span>";
+      b.querySelector("strong").textContent=w.name;
+      b.addEventListener("mouseenter",()=>selectWorld(i,true));
+      b.addEventListener("focus",()=>selectWorld(i,false));
+      b.addEventListener("click",()=>{selectWorld(i,false);openWorld(i);});
+      worldList.appendChild(b);
+    });
+    document.querySelector(".preview").addEventListener("mouseleave",stopPreview);
+    worldList.addEventListener("mouseleave",stopPreview);
+    function openWorld(i){
+      stopPreview();const w=worlds[i],v=$("detail-video");
+      $("detail-title").textContent=w.name;$("detail-style").textContent=w.style;
+      $("detail-description").textContent=w.description;$("detail-kit").textContent="Équipement · "+w.kit;
+      v.poster=w.poster;v.src=w.video;$("world-dialog").showModal();v.play().catch(()=>{});
+    }
+    $("open-preview").addEventListener("click",()=>openWorld(active));
+    $("detail-close").addEventListener("click",()=>$("world-dialog").close());
+    $("world-dialog").addEventListener("close",()=>{const v=$("detail-video");v.pause();v.removeAttribute("src");v.load();});
+    $("pilot-open").addEventListener("click",()=>$("pilot-dialog").showModal());
+    $("pilot-close").addEventListener("click",()=>$("pilot-dialog").close());
+    $("decision-save").addEventListener("click",()=>{
+      const choice=document.querySelector('input[name="decision"]:checked');
+      $("decision-output").textContent="À retenir pour le compte rendu · "+choice.value+".";
+    });
+    function estimate(){
+      const n=Math.max(0,Number($("count").value)||0),m=Math.max(0,Number($("margin").value)||0),c=Math.max(0,Number($("cost").value)||0);
+      const result=n*28*m-c;
+      $("result").textContent="Résultat simulé · "+new Intl.NumberFormat("fr-FR",{style:"currency",currency:"EUR",maximumFractionDigits:0}).format(result);
+    }
+    $("estimate").addEventListener("input",estimate);$("estimate").addEventListener("submit",e=>e.preventDefault());
+    estimate();selectWorld(0,false);
+  </script>
+</body>
+</html>

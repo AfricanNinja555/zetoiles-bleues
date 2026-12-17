@@ -26,7 +26,7 @@ Dans les paramètres du dépôt, ouvrez **Pages** et choisissez **GitHub Actions
 
 ## Médias
 
-Les six vidéos de sélection sont dans videos/selection/. Le skieur utilise skieur-canva.mp4, généré sur Canva Saka. Ce fichier est l’aperçu vidéo exporté depuis Canva en 640 × 366. La version 3D précédente, skieur.mp4, et l’animatique sont conservées dans le dépôt.
+Les six vidéos de sélection sont dans videos/selection/. Le skieur utilise skieur-canva-768p.mp4, exporté depuis Canva Saka en 1 344 × 768 à 24 i/s, avec audio AAC. L’aperçu skieur-canva.mp4 en 640 × 366 reste disponible. La version 3D précédente, skieur.mp4, et l’animatique sont conservées dans le dépôt.
 
 La scène 3D précédente et son encodage sont reproductibles depuis la racine du dépôt avec Blender 4.3 et FFmpeg.
 

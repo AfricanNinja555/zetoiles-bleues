@@ -114,8 +114,17 @@ function resize(){
  updateScroll();draw();
 }
 function updateScroll(){
- goal=reduced.matches?0:MAX_ANGLE*clamp(scrollY/Math.max(1,journey.offsetHeight-height));
- if(scrollY>=journey.offsetHeight-10&&preview>=0)hidePreview();
+ const progress=clamp(scrollY/Math.max(1,journey.offsetHeight-height));
+ goal=reduced.matches?0:MAX_ANGLE*progress;
+ const t=reduced.matches?1:clamp((progress-.56)/.38);
+ const reveal=t*t*(3-2*t);
+ const root=document.documentElement;
+ root.style.setProperty("--map-opacity",String(1-reveal));
+ root.style.setProperty("--film-opacity",String(.2+.8*reveal));
+ root.style.setProperty("--film-shift",(28*(1-reveal))+"px");
+ const interactive=reduced.matches||progress<.76;
+ $("constellation-targets").inert=!interactive;
+ if(!interactive&&preview>=0)hidePreview();
 }
 function positions(){
  return layout.map((p,i)=>{
@@ -259,7 +268,7 @@ function showPreview(i,p=null){
 }
 function coordinates(e){const r=stage.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top];}
 stage.addEventListener("pointermove",e=>{
-  if((e.pointerType!=="mouse"&&e.pointerType!=="pen")||e.buttons||!points.length)return;
+  if((e.pointerType!=="mouse"&&e.pointerType!=="pen")||e.buttons||!points.length||$("constellation-targets").inert)return;
   if(e.target.closest(".masthead,.stage-footer,.hero-copy")){hidePreview();return;}
   const [x,y]=coordinates(e),b=e.target.closest(".star-target");
   const i=b?Number(b.dataset.index):hit(x,y);
@@ -267,7 +276,7 @@ stage.addEventListener("pointermove",e=>{
 });
 stage.addEventListener("pointerleave",hidePreview);
 stage.addEventListener("pointerdown",e=>{
-  if(e.target.closest("button,a"))return;
+  if(e.target.closest("button,a")||$("constellation-targets").inert)return;
   pointerDown={x:e.clientX,y:e.clientY};
 });
 stage.addEventListener("pointerup",e=>{
@@ -275,7 +284,7 @@ stage.addEventListener("pointerup",e=>{
   const d=Math.hypot(e.clientX-pointerDown.x,e.clientY-pointerDown.y);pointerDown=null;
   if(d>10||!points.length)return;
   const [x,y]=coordinates(e),i=hit(x,y);
-  if(i>=0)openWorld(i,$("index-trigger"));
+  if(i>=0)openWorld(i,targets[i]);
 });
 stage.addEventListener("pointercancel",()=>{pointerDown=null;});
 
@@ -357,6 +366,7 @@ function render(t){
 addEventListener("scroll",updateScroll,{passive:true});addEventListener("resize",resize);
 reduced.addEventListener("change",()=>{updateScroll();hidePreview();draw();});
 resize();requestAnimationFrame(render);
+
 
 
 

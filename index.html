@@ -9,8 +9,8 @@
   <link rel="preload" href="ciel-galaxie-dessin-2d-v4.webp" as="image">
   <link rel="stylesheet" href="style.css">
   <script src="worlds.js?v=canva-768p-1" defer></script>
-  <link rel="stylesheet" href="ciel-galaxie-v2.css?v=4">
-  <script src="app-galaxie-v2.js?v=5" defer></script>
+  <link rel="stylesheet" href="ciel-galaxie-v2.css?v=6">
+  <script src="app-galaxie-v2.js?v=6" defer></script>
 </head>
 <body>
   <div class="sky-backdrop" aria-hidden="true">
@@ -21,7 +21,19 @@
   <main>
     <section class="sky-journey" id="carte" aria-label="Carte céleste interactive">
       <div class="sky-stage" id="sky-stage">
-        <header class="masthead">
+        <h1 class="visually-hidden">Carte céleste de Zétoiles bleues</h1>
+        <p class="visually-hidden" id="map-instructions">Sélectionnez une constellation pour découvrir un costume. Au survol, un aperçu apparaît.</p>
+        <a class="focus-skip" href="#publicite">Aller au film publicitaire</a>
+        <div id="constellation-targets" aria-label="Univers à explorer"></div>
+        <div class="hover-preview" id="hover-preview" hidden aria-hidden="true">
+          <div class="hover-media"><img id="hover-image" alt=""><video id="hover-video" muted playsinline loop preload="none" aria-hidden="true"></video></div>
+          <div><strong id="hover-name"></strong><span id="hover-style"></span></div>
+        </div>
+      </div>
+    </section>
+    <section id="publicite" class="ad-section" aria-labelledby="ad-title">
+      <div class="ad-inner">
+        <nav class="section-nav" aria-label="Navigation du projet">
           <a class="brand" href="#carte" aria-label="Zétoiles bleues, retour à la carte">
             <svg viewBox="0 0 42 36" aria-hidden="true"><path d="M2 12l12 3M1 21l13-2M5 28l10-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M27 3l3.5 9.5 10 1.3-7.5 7 2 11-9.5-5.8-9 5 2.8-10.4-7-7.2 10.1-.6z" fill="#ffcc3b" stroke="#a9d5ff" stroke-width="1.7" stroke-linejoin="round"/></svg>
             <span>Zétoiles bleues</span>
@@ -30,27 +42,7 @@
             <span>Les univers</span>
             <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 6h12M4 10h12M4 14h12" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg>
           </button>
-        </header>
-        <div id="constellation-targets" aria-label="Univers à explorer"></div>
-        <div class="hover-preview" id="hover-preview" hidden aria-hidden="true">
-          <div class="hover-media"><img id="hover-image" alt=""><video id="hover-video" muted playsinline loop preload="none" aria-hidden="true"></video></div>
-          <div><strong id="hover-name"></strong><span id="hover-style"></span></div>
-        </div>
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="live-dot"></span> Carte céleste</p>
-          <h1>Découvrez les univers</h1>
-          <p class="hero-instruction">Survolez une constellation pour voir le costume, puis cliquez pour le découvrir.</p>
-        </div>
-        <div class="stage-footer">
-          <a class="scroll-link" href="#publicite">
-            <span class="scroll-icon" aria-hidden="true"><span></span></span>
-            <span>Défiler vers le film</span>
-          </a>
-        </div>
-      </div>
-    </section>
-    <section id="publicite" class="ad-section" aria-labelledby="ad-title">
-      <div class="ad-inner">
+        </nav>
         <p class="eyebrow"><span class="live-dot"></span> Zétoiles bleues</p>
         <h2 id="ad-title">Le film publicitaire</h2>
         <div class="ad-frame" id="ad-frame">
@@ -80,6 +72,7 @@
   </dialog>
 </body>
 </html>
+
 
 
 

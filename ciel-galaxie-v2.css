@@ -2,7 +2,7 @@
 :root{--angle:0rad;--sky-width:100vw;--sky-height:100vh;--sky-scale:1;--ink-comic:#111a39;--paper-comic:#eaf3ff;--gold-comic:#ffcc3b}
 body{background:transparent;isolation:isolate}
 .sky-backdrop{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#101b57}
-.sky-backdrop .sky-photo{z-index:0;left:50%;top:50%;width:var(--sky-width);height:var(--sky-height);background:#101b57 url("ciel-galaxie-dessin-2d-v5.webp") center/100% 100% no-repeat;transform:translate(-50%,-50%) translate(var(--drift-x,0px),var(--drift-y,0px)) rotate(var(--angle)) scale(calc(var(--sky-scale) * var(--sky-overscan,1.035)));will-change:transform}
+.sky-backdrop .sky-photo{z-index:0;left:50%;top:50%;width:var(--sky-width);height:var(--sky-height);background:#101b57 url("ciel-galaxie-dessin-2d-v6.webp") center/100% 100% no-repeat;transform:translate(-50%,-50%) translate(var(--drift-x,0px),var(--drift-y,0px)) rotate(var(--angle)) scale(calc(var(--sky-scale) * var(--sky-overscan,1.035)));will-change:transform}
 .sky-backdrop #sky{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none}
 .sky-backdrop .sky-shade{position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(8,15,43,.30),transparent 25%,transparent 60%,rgba(8,15,43,.36))}
 main{position:relative;z-index:1}
@@ -110,3 +110,6 @@ html.presentation-mode .ad-section{margin-top:-48vh;margin-top:-48dvh}
 
 
 
+
+/* Les étoiles d’ambiance restent visibles après la carte. */
+.sky-backdrop #sky{opacity:1}

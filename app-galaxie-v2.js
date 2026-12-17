@@ -115,7 +115,7 @@ function makeStarLayer(){
  const c=starLayer.getContext("2d");c.scale(resolution,resolution);
  twinkles=[];
  if(!twinkleSprites)twinkleSprites=STAR_COLORS.map(makeTwinkleSprite);
- const count=Math.round(clamp(starSpan*starSpan/1100,500,2600)*.5);
+ const count=Math.round(clamp(starSpan*starSpan/1100,500,2600)*.75);
  for(let i=0;i<count;i++){
   const x=random()*starSpan,y=random()*starSpan;
   const r=.23+Math.pow(random(),2)*.60,alpha=.22+random()*.46;
@@ -149,12 +149,12 @@ function updateScroll(){
  goal=reduced.matches?0:MAX_ANGLE*smooth(0,1.02,view);
  // La carte occupe le premier écran complet. Chaque scène suivante
  // dispose de sa propre plage de défilement, sans fondu superposé.
- mapVisibility=reduced.matches?1:1-smooth(.79,.98,view);
- const logo=reduced.matches?1:smooth(.99,1.20,view)*(1-smooth(2.02,2.22,view));
- const film=reduced.matches?1:smooth(2.30,2.50,view)*(1-smooth(3.45,3.68,view));
- const ink=reduced.matches?1:smooth(1.05,1.57,view);
- const trail=reduced.matches?1:smooth(.99,1.27,view);
- const entrance=reduced.matches?1:smooth(.99,1.25,view);
+ mapVisibility=reduced.matches?1:1-smooth(1.05,1.35,view);
+ const logo=reduced.matches?1:smooth(1.52,1.82,view)*(1-smooth(2.72,2.95,view));
+ const film=reduced.matches?1:smooth(3.10,3.32,view)*(1-smooth(4.45,4.68,view));
+ const ink=reduced.matches?1:smooth(1.58,2.12,view);
+ const trail=reduced.matches?1:smooth(1.52,1.91,view);
+ const entrance=reduced.matches?1:smooth(1.52,1.88,view);
  const root=document.documentElement;
  root.style.setProperty("--map-opacity",String(mapVisibility));
  root.style.setProperty("--logo-opacity",String(logo));
@@ -207,8 +207,8 @@ function drawMeteors(){
  if(reduced.matches)return;
  if(clock>=nextMeteor){
   spawnMeteor();
-  if(random()<.18)spawnMeteor(.22+random()*.18);
-  nextMeteor=clock+.76+random()*1.08;
+  if(random()<.27)spawnMeteor(.22+random()*.18);
+  nextMeteor=clock+.507+random()*.72;
  }
  for(let i=meteors.length-1;i>=0;i--){
   const m=meteors[i],age=clock-m.born;

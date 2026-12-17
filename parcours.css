@@ -1,0 +1,112 @@
+/* Le ciel reste continu. La carte, le logo et le film partagent une scène fixe. */
+:root{--logo-opacity:0;--logo-scale:.94;--feature-opacity:0;--galaxy-duration:38s;--galaxy-delay:-12s}
+#experience .sky-journey{height:330vh;height:330svh}
+#experience .sky-stage{position:sticky;top:0;height:100vh;height:100svh;min-height:0;overflow:hidden}
+.map-layer{position:absolute;inset:0;touch-action:pan-y}
+.sky-backdrop #sky{opacity:1}
+.sky-backdrop .sky-photo{
+  --sky-overscan:1.10;
+  animation:galaxy-drift var(--galaxy-duration) ease-in-out var(--galaxy-delay) infinite alternate;
+}
+@keyframes galaxy-drift{
+  from{translate:-.65% -.45%;rotate:-.3deg}
+  to{translate:.65% .45%;rotate:.3deg}
+}
+.logo-reveal,.feature-film{position:absolute;inset:0;display:grid;place-items:center}
+.logo-reveal{z-index:3;opacity:var(--logo-opacity);pointer-events:none}
+.logo-lockup{width:min(440px,70vw,62vh);transform:scale(var(--logo-scale))}
+.opening-logo{display:block;width:100%;height:auto;overflow:visible}
+.logo-star{filter:drop-shadow(0 0 7px #54a4ff) drop-shadow(0 0 19px #397dff99)}
+.logo-writing{filter:drop-shadow(0 2px 3px #081331)}
+.logo-trails{animation:trail-glow 2.8s ease-in-out infinite alternate}
+@keyframes trail-glow{from{opacity:.68}to{opacity:1}}
+.feature-film{
+  z-index:5;overflow:hidden;background:#050914;
+  opacity:var(--feature-opacity);pointer-events:none;
+}
+.feature-film::before{
+  content:"";position:absolute;inset:-30px;
+  background:linear-gradient(#05091488,#05091488),url("bd-couverture.webp") center/cover;
+  filter:blur(28px);opacity:.28;pointer-events:none;
+}
+.feature-film:not([inert]){pointer-events:auto}
+.feature-film video{
+  position:relative;display:block;width:100%;height:100%;
+  object-fit:contain;background:transparent;
+}
+.film-tag{
+  position:absolute;top:max(18px,env(safe-area-inset-top));left:max(20px,env(safe-area-inset-left));
+  padding:7px 11px;background:#0b1533b8;color:#e5efff;border:1px solid #a9d5ff66;
+  border-radius:5px;font:700 12px/1.3 Manrope,Arial,sans-serif;pointer-events:none;
+}
+.film-repere{position:absolute;top:200vh;top:200svh;left:0;width:1px;height:1px;pointer-events:none}
+html.presentation-mode #experience .sky-journey{height:330vh;height:330dvh}
+html.presentation-mode #experience .sky-stage{height:100vh;height:100dvh}
+html.presentation-mode .film-repere{top:200vh;top:200dvh}
+
+/* Planches illustrées, avec le ciel toujours visible entre les cases. */
+.comic-section{
+  position:relative;z-index:2;padding:clamp(64px,11vh,140px) max(20px,5vw) clamp(55px,9vh,110px);
+  background:linear-gradient(180deg,transparent 0,#10183255 12%,#10183288 100%);
+}
+.comic-inner{max-width:1120px;margin:auto}
+.comic-heading{margin-bottom:clamp(25px,4vw,48px)}
+.comic-issue,.speech{
+  display:inline-block;color:#17254a;background:#ffcc3b;border:2px solid #17254a;
+  box-shadow:3px 3px 0 #17254a;font-weight:700;
+}
+.comic-issue{padding:5px 11px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;transform:rotate(-1.5deg)}
+.comic-heading h2,.comic-benefits h2,.comic-decision h2{
+  margin:16px 0 10px;color:#eff5ff;font-size:clamp(37px,6.1vw,88px);
+  font-style:italic;line-height:1;letter-spacing:-.06em;
+  text-shadow:2px 3px 0 #111a39,4px 5px 0 #536eb6;
+}
+.comic-heading p,.comic-decision p{color:#dbe7ff;max-width:55ch;line-height:1.6}
+.comic-panels,.benefit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,30px)}
+.comic-panel,.benefit-grid article{
+  overflow:hidden;border:3px solid #17254a;background:#fff8e8;color:#17254a;
+  box-shadow:5px 5px 0 #17254a,0 12px 30px #040b2077;
+}
+.comic-art{aspect-ratio:16/9;background-image:url("bd-planches.webp");background-size:200% 200%;background-repeat:no-repeat;border-bottom:3px solid #17254a}
+.panel-one{background-position:left top}.panel-two{background-position:right top}
+.panel-three{background-position:left bottom}.panel-four{background-position:right bottom}
+.panel-text,.benefit-grid article{padding:clamp(15px,2.1vw,25px);background-image:radial-gradient(#17254a1c .8px,transparent 1px);background-size:7px 7px}
+.speech{padding:4px 11px;border-radius:15px 15px 15px 3px;font-size:14px;box-shadow:none}
+.panel-text h3,.benefit-grid h3{margin:11px 0 5px;font-size:clamp(22px,2.5vw,36px);line-height:1.1;letter-spacing:-.045em}
+.panel-text p,.benefit-grid p{line-height:1.55;font-size:clamp(15px,1.3vw,18px)}
+.comic-benefits,.comic-decision{margin-top:clamp(58px,9vw,110px)}
+.comic-benefits h2,.comic-decision h2{font-size:clamp(32px,4.5vw,65px);margin-bottom:24px}
+.benefit-grid article:nth-child(2){background-color:#a9d5ff}
+.comic-decision{
+  display:flex;align-items:center;justify-content:space-between;gap:25px;padding:clamp(20px,3vw,42px);
+  background:#142452;border:3px solid #a9d5ff;box-shadow:5px 5px 0 #080d20;
+}
+.comic-decision h2{margin-bottom:12px}
+#pilot-open,#pilot-save{
+  border:3px solid #17254a;background:#ffcc3b;color:#17254a;font-weight:700;
+  box-shadow:3px 3px 0 #17254a;padding:12px 17px;white-space:nowrap;
+}
+.comic-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;margin-top:35px;font-size:14px;color:#dbe7ff}
+.comic-nav a:hover{text-decoration:underline}
+.pilot-dialog{width:min(460px,calc(100vw - 32px));border-radius:8px;padding:22px}
+.pilot-content{display:grid;gap:13px}.pilot-content .close-control{justify-self:end}
+.pilot-content h2{font-size:27px}.pilot-content label{display:flex;align-items:center;gap:9px}
+.pilot-content output{color:#a9d5ff;line-height:1.5}
+@media(max-width:700px){
+  .logo-lockup{width:min(76vw,350px)}
+  .film-tag{top:10px;left:10px;font-size:11px}
+  .feature-film video{object-fit:contain}
+  .comic-panels,.benefit-grid{grid-template-columns:1fr}
+  .comic-decision{align-items:flex-start;flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){
+  .sky-backdrop .sky-photo,.logo-trails{animation:none}
+  #experience .sky-journey,html.presentation-mode #experience .sky-journey{height:auto}
+  #experience .sky-stage,html.presentation-mode #experience .sky-stage{position:relative;height:auto;overflow:visible}
+  .map-layer{position:relative;height:100vh;height:100svh}
+  .logo-reveal,.feature-film{position:relative;inset:auto;opacity:1;pointer-events:auto}
+  .logo-reveal{min-height:48vh;min-height:48svh}
+  .logo-lockup{transform:none}
+  .feature-film{height:100vh;height:100svh}
+  .film-repere,html.presentation-mode .film-repere{top:148vh;top:148svh}
+}

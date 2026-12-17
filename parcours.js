@@ -1,10 +1,9 @@
 "use strict";
 (() => {
-  const root = document.documentElement;
   const film = document.getElementById("main-film");
   const frame = document.getElementById("publicite");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  // Chaque visite démarre à une phase différente de la dérive du ciel.
+  const root = document.documentElement;
   root.style.setProperty("--galaxy-duration", (13 + Math.random() * 7).toFixed(1) + "s");
   root.style.setProperty("--galaxy-delay", (-Math.random() * 20).toFixed(1) + "s");
   let revealed = reduced.matches, opacity = reduced.matches ? 1 : 0, inView = false, eligible = false;
@@ -27,11 +26,9 @@
   }
   document.addEventListener("zetoiles-sequence", event => {
     opacity = event.detail.film;
-    if (event.detail.view > .85 || reduced.matches) prepareFilm();
-    revealed = (event.detail.view >= 1.94 && opacity > .05) || reduced.matches;
-    if (event.detail.view < 1.3 && !reduced.matches && film.currentTime > 0) {
-      film.currentTime = 0;
-    }
+    if (event.detail.view > 1.65 || reduced.matches) prepareFilm();
+    revealed = (event.detail.view >= 2.28 && opacity >= .98) || reduced.matches;
+    if (event.detail.view < 1.95 && !reduced.matches && film.currentTime > 0) film.currentTime = 0;
     syncFilm();
   });
   if ("IntersectionObserver" in window) {
@@ -42,29 +39,36 @@
       }
     }, { threshold: [0, .12, .5, 1] });
     observer.observe(frame);
-  } else {
-    inView = true;
-  }
+  } else inView = true;
   if (reduced.matches) prepareFilm();
   syncFilm();
   document.addEventListener("visibilitychange", syncFilm);
-  reduced.addEventListener("change", syncFilm);
 
-  if ("IntersectionObserver" in window && !reduced.matches) {
-    const panels = [...document.querySelectorAll(".comic-panel")].filter(
-      panel => panel.getBoundingClientRect().top > window.innerHeight
-    );
-    const revealPanels = new IntersectionObserver(entries => {
-      for (const entry of entries) if (entry.isIntersecting) {
-        entry.target.classList.add("is-visible");
-        revealPanels.unobserve(entry.target);
-      }
-    }, { threshold: .12 });
-    for (const panel of panels) {
-      panel.classList.add("will-reveal");
-      revealPanels.observe(panel);
+  // L’opacité de chaque scène atteint zéro avant celle de la suivante.
+  const scenes = [...document.querySelectorAll(".comic-scene")];
+  const main = document.querySelector("main");
+  let pending = false;
+  function updateScenes() {
+    pending = false;
+    const h = Math.max(1, root.classList.contains("presentation-mode") ? main.clientHeight : window.innerHeight);
+    for (const scene of scenes) {
+      const r = scene.getBoundingClientRect();
+      const distance = Math.abs(r.top + r.height / 2 - h / 2) / h;
+      const t = Math.max(0, Math.min(1, (distance - .28) / .22));
+      const alpha = reduced.matches || r.height > h * 1.12 ? 1 : 1 - t * t * (3 - 2 * t);
+      scene.style.setProperty("--scene-opacity", String(alpha));
     }
   }
+  function scheduleScenes() {
+    if (!pending) { pending = true; requestAnimationFrame(updateScenes); }
+  }
+  window.addEventListener("scroll", scheduleScenes, { passive: true });
+  main.addEventListener("scroll", scheduleScenes, { passive: true });
+  window.addEventListener("resize", scheduleScenes);
+  window.addEventListener("pageshow", scheduleScenes);
+  reduced.addEventListener("change", () => { syncFilm(); scheduleScenes(); });
+  if (document.fonts) document.fonts.ready.then(scheduleScenes);
+  updateScenes();
 
   const dialog = document.getElementById("pilot-dialog");
   document.getElementById("pilot-open").addEventListener("click", () => dialog.showModal());

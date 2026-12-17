@@ -10,9 +10,9 @@
   <link rel="stylesheet" href="style.css">
   <script src="worlds.js?v=canva-768p-1" defer></script>
   <link rel="stylesheet" href="ciel-galaxie-v2.css?v=8">
-  <link rel="stylesheet" href="parcours.css?v=12">
-  <script src="app-galaxie-v2.js?v=12" defer></script>
-  <script src="parcours.js?v=12" defer></script>
+  <link rel="stylesheet" href="parcours.css?v=13">
+  <script src="app-galaxie-v2.js?v=13" defer></script>
+  <script src="parcours.js?v=13" defer></script>
   <script src="ambiance.js?v=8" defer></script>
   <noscript><style>
     #experience .sky-journey{height:auto}
@@ -62,24 +62,28 @@
           <div class="logo-lockup" aria-hidden="true">
             <svg viewBox="0 0 440 270" class="opening-logo">
               <defs>
-                <path id="letter-z" d="M1 4L19 3 2 28 20 27"/>
-                <path id="letter-e" d="M2 19Q18 19 16 13Q14 8 8 11Q1 14 2 22Q4 31 16 26"/>
-                <path id="letter-accent" d="M8 6l5-5"/>
-                <path id="letter-t" d="M8 4L6 24Q7 30 14 26M1 13l14-1"/>
-                <path id="letter-o" d="M9 10Q1 11 2 21Q3 30 10 28Q18 26 17 17Q16 10 9 10Z"/>
-                <path id="letter-i" d="M5 12L4 28M6 5l.2-.5"/>
-                <path id="letter-l" d="M6 2L4 24Q4 29 9 27"/>
-                <path id="letter-s" d="M16 12Q8 8 4 13Q1 17 9 19Q18 21 15 25Q10 30 2 26"/>
-                <path id="letter-b" d="M5 2L3 28M4 17Q12 7 17 14Q23 24 11 28Q6 29 4 24"/>
-                <path id="letter-u" d="M3 11L2 22Q2 30 9 28Q15 27 17 12L16 28"/>
+                <path id="letter-z" pathLength="1" d="M1 4L19 3 2 28 20 27"/>
+                <path id="letter-e" pathLength="1" d="M2 19Q18 19 16 13Q14 8 8 11Q1 14 2 22Q4 31 16 26"/>
+                <path id="letter-accent" pathLength="1" d="M8 6l5-5"/>
+                <path id="letter-t" pathLength="1" d="M8 4L6 24Q7 30 14 26M1 13l14-1"/>
+                <path id="letter-o" pathLength="1" d="M9 10Q1 11 2 21Q3 30 10 28Q18 26 17 17Q16 10 9 10Z"/>
+                <path id="letter-i" pathLength="1" d="M5 12L4 28M6 5l.2-.5"/>
+                <path id="letter-l" pathLength="1" d="M6 2L4 24Q4 29 9 27"/>
+                <path id="letter-s" pathLength="1" d="M16 12Q8 8 4 13Q1 17 9 19Q18 21 15 25Q10 30 2 26"/>
+                <path id="letter-b" pathLength="1" d="M5 2L3 28M4 17Q12 7 17 14Q23 24 11 28Q6 29 4 24"/>
+                <path id="letter-u" pathLength="1" d="M3 11L2 22Q2 30 9 28Q15 27 17 12L16 28"/>
               </defs>
               <g class="logo-star">
                 <g class="logo-trails" fill="none" stroke="#a9d5ff" stroke-width="5" stroke-linecap="round">
-                  <path d="M48 71l81 19"/><path d="M36 99l92 2"/><path d="M58 129l72-17"/>
+                  <path pathLength="1" d="M48 71l81 19"/><path pathLength="1" d="M36 99l92 2"/><path pathLength="1" d="M58 129l72-17"/>
                 </g>
                 <path d="M232 19l21 54 62 4-49 37 15 57-50-33-52 34 15-57-47-38 62-4z" fill="#0549cd" stroke="#ffcc3b" stroke-width="7" stroke-linejoin="round"/>
                 <path d="M232 32l15 47 50 4-41 29 13 43-38-27-40 29 12-45-39-29 49-4z" fill="none" stroke="#a9d5ff" stroke-width="2.5" stroke-linejoin="round" opacity=".8"/>
               </g>
+              <g class="logo-glints" fill="#fff3ba">
+                  <path d="M306 35l2 8 8 2-8 2-2 8-2-8-8-2 8-2z"/>
+                  <path d="M156 150l1.5 6 6 1.5-6 1.5-1.5 6-1.5-6-6-1.5 6-1.5z"/>
+                </g>
               <g class="logo-writing" fill="none" stroke="#eaf3ff" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" transform="translate(29 198) scale(1.55)">
                 <use href="#letter-z"/><use href="#letter-e" x="22"/><use href="#letter-accent" x="22"/>
                 <use href="#letter-t" x="40"/><use href="#letter-o" x="55"/><use href="#letter-i" x="74"/>
@@ -98,35 +102,74 @@
     </section>
     <section id="histoire" class="comic-section" aria-labelledby="comic-title">
       <div class="comic-inner">
-        <header class="comic-heading">
-          <span class="comic-issue">Zétoiles bleues · Planche 01</span>
-          <h2 id="comic-title">Une envie, un costume</h2>
-          <p>La location de costumes et d’équipements pour enfants, en quatre cases.</p>
+        <header class="comic-scene comic-heading">
+          <div class="scene-content">
+            <span class="comic-issue">Zétoiles bleues · Planche 01</span>
+            <h2 id="comic-title">Une envie, un costume</h2>
+            <p>La location de costumes et d’équipements pour enfants, en quatre cases.</p>
+          </div>
         </header>
         <div class="comic-panels">
-          <article class="comic-panel"><div class="comic-art panel-one" role="img" aria-label="Une enfant et son parent choisissent une tenue."></div><div class="panel-text"><span class="speech">« Je choisis celui-là ! »</span><h3>01 · Choisir</h3><p>Une tenue adaptée à la taille, à l’envie et à l’occasion.</p></div></article>
-          <article class="comic-panel"><div class="comic-art panel-two" role="img" aria-label="Une employée remet le costume au parent."></div><div class="panel-text"><span class="speech">« On t’explique tout. »</span><h3>02 · Louer</h3><p>Le costume et ses accessoires sont remis avec les conditions de retour.</p></div></article>
-          <article class="comic-panel"><div class="comic-art panel-three" role="img" aria-label="Des enfants costumés jouent pendant une fête."></div><div class="panel-text"><span class="speech">« À moi de jouer ! »</span><h3>03 · S’exprimer</h3><p>Pour une fête ou des vacances, l’enfant explore le rôle qui lui plaît.</p></div></article>
-          <article class="comic-panel"><div class="comic-art panel-four" role="img" aria-label="La tenue est rapportée au comptoir."></div><div class="panel-text"><span class="speech">« Et demain, un autre rôle. »</span><h3>04 · Rendre</h3><p>La tenue revient au comptoir pour contrôle et entretien.</p></div></article>
+          <div class="comic-scene">
+            <div class="scene-content">
+              <article class="comic-panel">
+                <div class="comic-art panel-one" role="img" aria-label="Une enfant et son parent choisissent une tenue."></div>
+                <div class="panel-text"><span class="speech">« Je choisis celui-là ! »</span><h3>01 · Choisir</h3><p>Une tenue adaptée à la taille, à l’envie et à l’occasion.</p></div>
+              </article>
+            </div>
+          </div>
+          <div class="comic-scene">
+            <div class="scene-content">
+              <article class="comic-panel">
+                <div class="comic-art panel-two" role="img" aria-label="Une employée remet le costume au parent."></div>
+                <div class="panel-text"><span class="speech">« On t’explique tout. »</span><h3>02 · Louer</h3><p>Le costume et ses accessoires sont remis avec les conditions de retour.</p></div>
+              </article>
+            </div>
+          </div>
+          <div class="comic-scene">
+            <div class="scene-content">
+              <article class="comic-panel">
+                <div class="comic-art panel-three" role="img" aria-label="Des enfants costumés jouent pendant une fête."></div>
+                <div class="panel-text"><span class="speech">« À moi de jouer ! »</span><h3>03 · S’exprimer</h3><p>Pour une fête ou des vacances, l’enfant explore le rôle qui lui plaît.</p></div>
+              </article>
+            </div>
+          </div>
+          <div class="comic-scene">
+            <div class="scene-content">
+              <article class="comic-panel">
+                <div class="comic-art panel-four" role="img" aria-label="La tenue est rapportée au comptoir."></div>
+                <div class="panel-text"><span class="speech">« Et demain, un autre rôle. »</span><h3>04 · Rendre</h3><p>La tenue revient au comptoir pour contrôle et entretien.</p></div>
+              </article>
+            </div>
+          </div>
         </div>
         <section class="comic-benefits" aria-labelledby="benefits-title">
-          <span class="comic-issue">Planche 02</span>
-          <h2 id="benefits-title">Ce que la location change</h2>
+          <header class="comic-scene comic-heading">
+            <div class="scene-content"><span class="comic-issue">Planche 02</span><h2 id="benefits-title">Ce que la location change</h2></div>
+          </header>
           <div class="benefit-grid">
-            <article><h3>Pour les familles</h3><p>Changer de rôle sans acheter chaque tenue. Adapter le costume à l’événement et découvrir un équipement avant un éventuel achat.</p></article>
-            <article><h3>Pour le partenaire</h3><p>Proposer une animation renouvelable, orienter les familles vers le rayon adapté et mesurer l’intérêt sur un test en magasin.</p></article>
+            <div class="comic-scene"><div class="scene-content">
+              <article><h3>Pour les familles</h3><p>Changer de rôle sans acheter chaque tenue. Adapter le costume à l’événement et découvrir un équipement avant un éventuel achat.</p></article>
+            </div></div>
+            <div class="comic-scene"><div class="scene-content">
+              <article class="benefit-partner"><h3>Pour le partenaire</h3><p>Proposer une animation renouvelable, orienter les familles vers le rayon adapté et mesurer l’intérêt sur un test en magasin.</p></article>
+            </div></div>
           </div>
         </section>
-        <section class="comic-decision" aria-labelledby="decision-title">
-          <div><span class="comic-issue">Dernière case</span><h2 id="decision-title">Et si on testait ?</h2><p>Un pilote de quatre semaines permettrait d’évaluer la demande, les retours et les coûts d’entretien.</p></div>
-          <button type="button" id="pilot-open">Préparer la décision <span aria-hidden="true">→</span></button>
+        <section class="comic-scene" aria-labelledby="decision-title">
+          <div class="scene-content">
+            <div class="comic-decision">
+              <div><span class="comic-issue">Dernière case</span><h2 id="decision-title">Et si on testait ?</h2><p>Un pilote de quatre semaines permettrait d’évaluer la demande, les retours et les coûts d’entretien.</p></div>
+              <button type="button" id="pilot-open">Préparer la décision <span aria-hidden="true">→</span></button>
+            </div>
+            <nav class="comic-nav" aria-label="Navigation de la présentation">
+              <a href="#carte">↑ Retour au ciel</a>
+              <a href="#film-repere">Revoir le film ↗</a>
+              <button class="index-trigger" id="index-trigger" type="button" aria-haspopup="dialog">Les univers <span aria-hidden="true">↗</span></button>
+              <a href="bd.html">Ouvrir la BD séparément ↗</a>
+            </nav>
+          </div>
         </section>
-        <nav class="comic-nav" aria-label="Navigation de la présentation">
-          <a href="#carte">↑ Retour au ciel</a>
-          <a href="#film-repere">Revoir le film ↗</a>
-          <button class="index-trigger" id="index-trigger" type="button" aria-haspopup="dialog">Les univers <span aria-hidden="true">↗</span></button>
-          <a href="bd.html">Ouvrir la BD séparément ↗</a>
-        </nav>
       </div>
     </section>
   </main>

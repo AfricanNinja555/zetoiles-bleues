@@ -143,3 +143,58 @@ html.presentation-mode .film-repere{top:200vh;top:200dvh}
   .sky-backdrop::after{animation:none}
 }
 
+
+/* Chaque étape possède son écran de lecture. */
+#experience .sky-journey{height:425vh;height:425svh}
+html.presentation-mode #experience .sky-journey{height:425vh;height:425dvh}
+.film-repere,html.presentation-mode .film-repere{top:230vh;top:230svh}
+html.presentation-mode .film-repere{top:230dvh}
+:root{--logo-turn:0deg;--logo-ink:1;--logo-trail-ink:1}
+.logo-lockup{
+  transform:scale(var(--logo-scale)) rotate(var(--logo-turn));
+  transform-origin:center;
+}
+.logo-writing{stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--logo-ink))}
+.logo-trails{stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--logo-trail-ink))}
+.logo-glints{opacity:var(--logo-ink);filter:drop-shadow(0 0 5px #ffcc3b)}
+.logo-reveal.is-active .logo-star{animation:logo-shimmer 3.2s ease-in-out infinite}
+.logo-reveal.is-active .logo-glints{animation:logo-glimmer 2.4s ease-in-out infinite alternate}
+@keyframes logo-shimmer{
+  0%,100%{filter:drop-shadow(0 0 7px #54a4ff) drop-shadow(0 0 19px #397dff99)}
+  50%{filter:drop-shadow(0 0 10px #8acbff) drop-shadow(0 0 25px #ffcc3b99)}
+}
+@keyframes logo-glimmer{from{filter:drop-shadow(0 0 3px #ffcc3b)}to{filter:drop-shadow(0 0 10px #fff3ba)}}
+
+/* Les cases restent dans le flux et se révèlent une par une. */
+.comic-section{padding:0 max(20px,5vw);background:transparent}
+.comic-inner{max-width:1120px}
+.comic-scene{
+  min-height:100vh;min-height:100svh;display:grid;place-items:center;
+  padding:clamp(20px,4vh,48px) 0;margin:0;
+}
+.scene-content{
+  width:100%;opacity:var(--scene-opacity,1);
+  transform:translateY(calc((1 - var(--scene-opacity,1)) * 12px));
+}
+.comic-heading{text-align:center;margin:0}
+.comic-heading .scene-content{max-width:850px;margin:auto}
+.comic-heading p{margin:16px auto 0}
+.comic-panels,.benefit-grid{display:block}
+.comic-panel{width:min(100%,800px,113.7vh);width:min(100%,800px,113.7svh);margin:auto}
+.comic-benefits,.comic-decision{margin-top:0}
+.benefit-grid article{
+  width:min(100%,720px);margin:auto;
+  border:3px solid #17254a;background-color:#fff8e8;color:#17254a;
+  box-shadow:5px 5px 0 #17254a,0 12px 30px #040b2077;
+}
+.benefit-grid .benefit-partner{background-color:#a9d5ff}
+.comic-scene .scene-content>.comic-decision,.comic-scene .comic-nav{max-width:900px;margin-inline:auto}
+.comic-scene .comic-nav{margin-top:24px}
+@media(prefers-reduced-motion:reduce){
+  #experience .sky-journey,html.presentation-mode #experience .sky-journey{height:auto}
+  .logo-lockup{transform:none}
+  .logo-writing,.logo-trails{stroke-dasharray:none;stroke-dashoffset:0}
+  .logo-reveal.is-active .logo-star,.logo-reveal.is-active .logo-glints{animation:none}
+  .scene-content{opacity:1;transform:none}
+}
+

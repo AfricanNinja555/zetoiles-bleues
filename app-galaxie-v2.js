@@ -115,7 +115,7 @@ function makeStarLayer(){
  const c=starLayer.getContext("2d");c.scale(resolution,resolution);
  twinkles=[];
  if(!twinkleSprites)twinkleSprites=STAR_COLORS.map(makeTwinkleSprite);
- const count=Math.round(clamp(starSpan*starSpan/1100,500,2600));
+ const count=Math.round(clamp(starSpan*starSpan/1100,500,2600)*.5);
  for(let i=0;i<count;i++){
   const x=random()*starSpan,y=random()*starSpan;
   const r=.23+Math.pow(random(),2)*.60,alpha=.22+random()*.46;
@@ -147,14 +147,23 @@ function updateScroll(){
  const view=scrollPosition/Math.max(1,height);
  const smooth=(a,b,v)=>{const t=clamp((v-a)/(b-a));return t*t*(3-2*t);};
  goal=reduced.matches?0:MAX_ANGLE*smooth(0,1.02,view);
- mapVisibility=reduced.matches?1:1-smooth(.52,1.00,view);
- const logo=reduced.matches?1:smooth(.64,1.04,view)*(1-smooth(1.38,1.76,view));
- const film=reduced.matches?1:smooth(1.45,1.98,view)*(1-smooth(2.52,3.24,view));
+ // La carte occupe le premier écran complet. Chaque scène suivante
+ // dispose de sa propre plage de défilement, sans fondu superposé.
+ mapVisibility=reduced.matches?1:1-smooth(.83,1.02,view);
+ const logo=reduced.matches?1:smooth(1.05,1.32,view)*(1-smooth(1.78,2.00,view));
+ const film=reduced.matches?1:smooth(2.07,2.30,view)*(1-smooth(3.02,3.22,view));
+ const ink=reduced.matches?1:smooth(1.13,1.65,view);
+ const trail=reduced.matches?1:smooth(1.06,1.37,view);
+ const entrance=reduced.matches?1:smooth(1.05,1.34,view);
  const root=document.documentElement;
  root.style.setProperty("--map-opacity",String(mapVisibility));
  root.style.setProperty("--logo-opacity",String(logo));
- root.style.setProperty("--logo-scale",String(.94+.06*logo));
+ root.style.setProperty("--logo-scale",String(.83+.17*entrance));
+ root.style.setProperty("--logo-turn",String(-5*(1-entrance))+"deg");
+ root.style.setProperty("--logo-ink",String(ink));
+ root.style.setProperty("--logo-trail-ink",String(trail));
  root.style.setProperty("--feature-opacity",String(film));
+ $("ouverture").classList.toggle("is-active",!reduced.matches&&logo>.08);
  const interactive=reduced.matches||mapVisibility>.65;
  $("constellation-targets").inert=!interactive;
  if(!interactive&&preview>=0)hidePreview();
@@ -198,8 +207,8 @@ function drawMeteors(){
  if(reduced.matches)return;
  if(clock>=nextMeteor){
   spawnMeteor();
-  if(random()<.36)spawnMeteor(.22+random()*.18);
-  nextMeteor=clock+.38+random()*.54;
+  if(random()<.18)spawnMeteor(.22+random()*.18);
+  nextMeteor=clock+.76+random()*1.08;
  }
  for(let i=meteors.length-1;i>=0;i--){
   const m=meteors[i],age=clock-m.born;

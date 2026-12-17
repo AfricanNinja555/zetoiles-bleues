@@ -26,7 +26,17 @@ Dans les paramètres du dépôt, ouvrez **Pages** et choisissez **GitHub Actions
 
 ## Médias
 
-Les cinq vidéos de sélection sont dans `videos/selection/`. Le skieur utilise une animatique provisoire réalisée à partir d’images fixes. Remplacez son chemin dans `worlds.js` lorsque la vidéo finale est disponible.
+Les six vidéos de sélection sont dans `videos/selection/`. Le skieur dispose d’une animation 3D originale avec trajectoire, virages, équipement et projections de neige. Le fichier `skieur-animatique.mp4` est conservé comme ancienne version.
+
+La scène du skieur et son encodage sont reproductibles depuis la racine du dépôt avec Blender 4.3 et FFmpeg.
+
+```bash
+mkdir -p /tmp/zeta-final
+ZETA_RENDER_DIR=/tmp/zeta-final blender -b -P production/skieur_animation.py -- --render
+ZETA_RENDER_DIR=/tmp/zeta-final bash production/encoder_skieur.sh
+```
+
+Le rendu produit 72 images à 12 images par seconde. L’encodage interpole la vidéo à 24 images par seconde.
 
 Pour ajouter la publicité, placez le fichier dans `videos/publicite.mp4` et remplacez `const AD_VIDEO = null` par `const AD_VIDEO = "videos/publicite.mp4"` dans `app.js`.
 

@@ -1,0 +1,12 @@
+"use strict";
+const worlds=[
+["skieur","Le skieur","Affiche de glisse · sérigraphie","Bleu glacier","Il fait jaillir un mur de poudreuse dans le virage. Sa mission ? Ouvrir la piste pour ses amis.","Veste jaune, pantalon, gants, masque, casque et skis","Classe de neige · à la semaine","La taille des chaussures et le réglage des fixations doivent être vérifiés avant le départ.","#7ddcff"],
+["pirate","Le pirate","Pixel art · arcade rétro","La pluie de doublons","Un coffre surgit au bout du ponton. Le petit capitaine suit la carte et fait jaillir les pièces d’or.","Tricorne à plume, veste, marinière, ceinture et carte","Chasse au trésor · le week-end","Le tricorne souple et la carte se rangent dans la même housse.","#ffbc50"],
+["shogun","Le shogun","Estampe japonaise · ukiyo-e","Le vent des cerisiers","D’un geste de son éventail, il soulève les pétales qui cachent le chemin du pont.","Tunique indigo, plastron textile, ceinture, casque décoratif et éventail","Carnaval · à la journée","Les épaulières souples permettent de bouger. Le casque est un accessoire de déguisement.","#ffa98c"],
+["magicienne","La magicienne","Théâtre de papier · livre animé","Papillons d’or","Elle ouvre un livre géant. Au bout de sa baguette, les plis du papier deviennent des ailes.","Robe à pétales, ailes amovibles, chapeau souple et baguette","Goûter déguisé · à la journée","Les ailes se détachent pour le trajet et se refixent à l’arrivée.","#ffc0eb"],
+["super-heroine","La super-héroïne","Comics pop · trame imprimée","Bouclier solaire","En plein saut, elle ouvre la main. Des cercles de lumière protègent ses amis dans la cour.","Combinaison turquoise, cape violette, masque et gants dorés","Anniversaire · le week-end","La cape se retire pour laisser la combinaison seule. Le masque complète la tenue.","#72ffdb"],
+["martienne","La Martienne","Néon rétrofuturiste · synthwave","Gravité zéro","Ses antennes captent le signal de la ville flottante. Des anneaux de lumière la soulèvent au-dessus des toits.","Capuche à antennes et oreilles vertes, tunique lilas, ceinture planète et collant violet","Fête de l’espace · à la journée","Les antennes souples et la ceinture amovible dessinent sa silhouette extraterrestre.","#f39aff"]
+].map(([id,name,style,power,description,kit,use,fit,color])=>{
+ const file=id.replace('super-','');
+ return {id,name,style,power,description,kit,use,fit,color,poster:'scene-'+file+'.webp',video:'selection-'+file+'.mp4'}
+});

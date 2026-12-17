@@ -1,6 +1,6 @@
 /* Le ciel reste continu. La carte, le logo et le film partagent une scène fixe. */
 :root{--logo-opacity:0;--logo-scale:.94;--feature-opacity:0;--galaxy-duration:38s;--galaxy-delay:-12s}
-#experience .sky-journey{height:330vh;height:330svh}
+#experience .sky-journey{height:350vh;height:350svh}
 #experience .sky-stage{position:sticky;top:0;height:100vh;height:100svh;min-height:0;overflow:hidden}
 .map-layer{position:absolute;inset:0;touch-action:pan-y}
 .sky-backdrop #sky{opacity:1}
@@ -40,7 +40,7 @@
   border-radius:5px;font:700 12px/1.3 Manrope,Arial,sans-serif;pointer-events:none;
 }
 .film-repere{position:absolute;top:200vh;top:200svh;left:0;width:1px;height:1px;pointer-events:none}
-html.presentation-mode #experience .sky-journey{height:330vh;height:330dvh}
+html.presentation-mode #experience .sky-journey{height:350vh;height:350dvh}
 html.presentation-mode #experience .sky-stage{height:100vh;height:100dvh}
 html.presentation-mode .film-repere{top:200vh;top:200dvh}
 
@@ -109,4 +109,11 @@ html.presentation-mode .film-repere{top:200vh;top:200dvh}
   .logo-lockup{transform:none}
   .feature-film{height:100vh;height:100svh}
   .film-repere,html.presentation-mode .film-repere{top:148vh;top:148svh}
+}
+
+/* Les cases apparaissent à mesure que le lecteur avance. */
+.comic-panel.will-reveal{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
+.comic-panel.will-reveal.is-visible,.comic-panel.will-reveal:focus-within{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  .comic-panel.will-reveal{opacity:1;transform:none;transition:none}
 }

@@ -17,7 +17,7 @@
   function syncFilm() {
     const next = revealed && inView && !document.hidden;
     frame.hidden = !reduced.matches && opacity <= 0.001;
-    frame.inert = !revealed && !reduced.matches;
+    frame.inert = opacity < .94 && !reduced.matches;
     if (next === eligible) return;
     eligible = next;
     if (next && !reduced.matches) {
@@ -28,7 +28,7 @@
   document.addEventListener("zetoiles-sequence", event => {
     opacity = event.detail.film;
     if (event.detail.view > .85 || reduced.matches) prepareFilm();
-    revealed = opacity >= .94 || reduced.matches;
+    revealed = (event.detail.view >= 1.94 && opacity > .05) || reduced.matches;
     if (event.detail.view < 1.3 && !reduced.matches && film.currentTime > 0) {
       film.currentTime = 0;
     }
@@ -37,10 +37,10 @@
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
-        inView = entry.isIntersecting && entry.intersectionRatio >= .84;
+        inView = entry.isIntersecting && entry.intersectionRatio >= .12;
         syncFilm();
       }
-    }, { threshold: [0, .5, .84, 1] });
+    }, { threshold: [0, .12, .5, 1] });
     observer.observe(frame);
   } else {
     inView = true;
@@ -49,6 +49,22 @@
   syncFilm();
   document.addEventListener("visibilitychange", syncFilm);
   reduced.addEventListener("change", syncFilm);
+
+  if ("IntersectionObserver" in window && !reduced.matches) {
+    const panels = [...document.querySelectorAll(".comic-panel")].filter(
+      panel => panel.getBoundingClientRect().top > window.innerHeight
+    );
+    const revealPanels = new IntersectionObserver(entries => {
+      for (const entry of entries) if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        revealPanels.unobserve(entry.target);
+      }
+    }, { threshold: .12 });
+    for (const panel of panels) {
+      panel.classList.add("will-reveal");
+      revealPanels.observe(panel);
+    }
+  }
 
   const dialog = document.getElementById("pilot-dialog");
   document.getElementById("pilot-open").addEventListener("click", () => dialog.showModal());

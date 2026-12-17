@@ -130,7 +130,7 @@ function updateScroll(){
  goal=reduced.matches?0:MAX_ANGLE*smooth(0,1.02,view);
  mapVisibility=reduced.matches?1:1-smooth(.52,1.00,view);
  const logo=reduced.matches?1:smooth(.64,1.04,view)*(1-smooth(1.38,1.76,view));
- const film=reduced.matches?1:smooth(1.45,1.98,view);
+ const film=reduced.matches?1:smooth(1.45,1.98,view)*(1-smooth(2.52,3.24,view));
  const root=document.documentElement;
  root.style.setProperty("--map-opacity",String(mapVisibility));
  root.style.setProperty("--logo-opacity",String(logo));
@@ -228,7 +228,7 @@ function draw(){
   const drift=reduced.matches?0:Math.sin(clock*.13)*Math.min(width,height)*.012;
   ctx.drawImage(starLayer,-starSpan/2+drift,-starSpan/2,starSpan,starSpan);
   for(const s of twinkles){
-   const pulse=reduced.matches?.55:Math.pow((1+Math.sin(clock*s.speed+s.phase))/2,3);
+   const pulse=reduced.matches ? .55 :Math.pow((1+Math.sin(clock*s.speed+s.phase))/2,3);
    const r=s.r*(.75+.5*pulse),size=r*6;
    ctx.globalAlpha=.18+.82*pulse;
    ctx.drawImage(twinkleSprites[s.warm?1:0],s.x+drift-size/2,s.y-size/2,size,size);

@@ -5,8 +5,8 @@
   const frame = document.getElementById("publicite");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   // Chaque visite démarre à une phase différente de la dérive du ciel.
-  root.style.setProperty("--galaxy-duration", (30 + Math.random() * 18).toFixed(1) + "s");
-  root.style.setProperty("--galaxy-delay", (-Math.random() * 28).toFixed(1) + "s");
+  root.style.setProperty("--galaxy-duration", (13 + Math.random() * 7).toFixed(1) + "s");
+  root.style.setProperty("--galaxy-delay", (-Math.random() * 20).toFixed(1) + "s");
   let revealed = reduced.matches, opacity = reduced.matches ? 1 : 0, inView = false, eligible = false;
   function prepareFilm() {
     if (film.hasAttribute("src")) return;
@@ -74,3 +74,4 @@
     document.getElementById("pilot-result").textContent = "À inscrire au compte rendu · " + choice.value + ".";
   });
 })();
+

@@ -117,3 +117,29 @@ html.presentation-mode .film-repere{top:200vh;top:200dvh}
 @media(prefers-reduced-motion:reduce){
   .comic-panel.will-reveal{opacity:1;transform:none;transition:none}
 }
+
+/* La galaxie dérive lentement, même lorsque la carte reste immobile. */
+.sky-backdrop .sky-photo{--sky-overscan:1.16;filter:brightness(1.04) saturate(1.14)}
+@keyframes galaxy-drift{
+  0%{translate:-2% -1.25%;rotate:-.8deg}
+  48%{translate:.35% .65%;rotate:.15deg}
+  100%{translate:2% 1.25%;rotate:.8deg}
+}
+.sky-backdrop::after{
+  content:"";position:absolute;inset:-8%;z-index:3;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 18% 28%,rgba(69,100,255,.25),transparent 40%),
+    radial-gradient(ellipse at 78% 64%,rgba(197,89,255,.20),transparent 38%),
+    radial-gradient(ellipse at 54% 17%,rgba(47,218,237,.15),transparent 30%);
+  mix-blend-mode:screen;opacity:.38;
+  animation:stellar-colors 17s ease-in-out infinite alternate;
+}
+@keyframes stellar-colors{
+  from{transform:translate(-3%,-2%);opacity:.28}
+  55%{opacity:.52}
+  to{transform:translate(3%,2%);opacity:.35}
+}
+@media(prefers-reduced-motion:reduce){
+  .sky-backdrop::after{animation:none}
+}
+

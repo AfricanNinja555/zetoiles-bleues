@@ -1,6 +1,7 @@
 "use strict";
 const $=id=>document.getElementById(id);
 const stage=$("sky-stage"),journey=$("carte"),canvas=$("sky"),ctx=canvas.getContext("2d",{alpha:true});
+const meteorCanvas=$("meteors"),meteorCtx=meteorCanvas.getContext("2d",{alpha:true});
 const reduced=matchMedia("(prefers-reduced-motion: reduce)");
 const TAU=2*Math.PI,clamp=(v,min=0,max=1)=>Math.max(min,Math.min(max,v));
 // Étoiles repères en heures d’ascension droite et degrés de déclinaison.
@@ -26,6 +27,9 @@ let width=0,height=0,angle=0,goal=0,clock=0,last=0,preview=-1,selected=-1,points
 let layout=[],figureSizes=[],starLayer=null,starSpan=0,twinkles=[],hoverPoint=null,lastSkyAngle=NaN;
 const MAX_ANGLE=.30,MAX_TURN_RATE=.24;
 const layoutSeed=Math.floor(Math.random()*4294967296);
+// Le tirage reste stable pendant la visite et évite les positions du chargement précédent.
+let previousLayout=[];
+try{previousLayout=JSON.parse(sessionStorage.getItem("zetoiles-map-layout")||"[]");}catch(_){}
 let seed=29173;
 function random(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;}
 function rotate(x,y,a){return [x*Math.cos(a)-y*Math.sin(a),x*Math.sin(a)+y*Math.cos(a)];}
@@ -61,6 +65,8 @@ function buildLayout(){
    for(let n=0;n<650;n++){
     const p={x:rand()*width,y:rand()*height},box=bounds(p,i,sizes[i]);
     if(box.left<14||box.right>width-14||box.top<14||box.bottom>height-14)continue;
+    if(Array.isArray(previousLayout)&&previousLayout.some((q,j)=>q&&Number.isFinite(q.x)&&Number.isFinite(q.y)&&
+      Math.hypot(p.x/width-q.x,p.y/height-q.y)<(j===i&&pass<9 ? .15 : .065)))continue;
     if(blocks.some(b=>overlap(box,b,20))||occupied.some(q=>overlap(box,q.box,24)))continue;
     let distance=1,alignment=0;
     for(const q of occupied){
@@ -79,6 +85,7 @@ function buildLayout(){
   if(occupied.length===figures.length)break;
  }
  layout=result;figureSizes=sizes;
+ try{sessionStorage.setItem("zetoiles-map-layout",JSON.stringify(layout.map(p=>({x:p.x/width,y:p.y/height}))));}catch(_){}
 }
 function makeStarLayer(){
  // Trame haute définition mise en cache pour conserver des étoiles nettes sans recalcul coûteux.
@@ -104,6 +111,7 @@ function resize(){
  if(!width||!height)return;
  const ratio=Math.min(devicePixelRatio||1,2,Math.sqrt(6500000/(width*height)));
  canvas.width=Math.round(width*ratio);canvas.height=Math.round(height*ratio);ctx.setTransform(ratio,0,0,ratio,0,0);
+ meteorCanvas.width=canvas.width;meteorCanvas.height=canvas.height;meteorCtx.setTransform(ratio,0,0,ratio,0,0);
  const skyWidth=Math.max(width,height*16/9),skyHeight=skyWidth*9/16;
  document.documentElement.style.setProperty("--sky-width",skyWidth+"px");
  document.documentElement.style.setProperty("--sky-height",skyHeight+"px");
@@ -148,6 +156,8 @@ function spawnMeteor(age=0){
   born:clock-age,tail:clamp(speed*(.13+random()*.08),38,150),warm:random()<.22});
 }
 function drawMeteors(){
+ const pen=meteorCtx;
+ pen.clearRect(0,0,width,height);
  if(reduced.matches)return;
  if(clock>=nextMeteor){
   spawnMeteor();
@@ -160,16 +170,16 @@ function drawMeteors(){
   const opacity=clamp(Math.min(age/.10,(m.life-age)/.23));
   const x=m.x+m.dx*m.speed*age,y=m.y+m.dy*m.speed*age;
   const tx=x-m.dx*m.tail,ty=y-m.dy*m.tail,nx=-m.dy,ny=m.dx;
-  const g=ctx.createLinearGradient(tx,ty,x,y);
+  const g=pen.createLinearGradient(tx,ty,x,y);
   g.addColorStop(0,"rgba(149,181,255,0)");
   g.addColorStop(.55,"rgba(149,190,255,"+opacity*.38+")");
   g.addColorStop(1,"rgba(231,241,255,"+opacity*.92+")");
-  ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(tx,ty);
-  ctx.quadraticCurveTo(x-m.dx*m.tail*.24+nx*1.9,y-m.dy*m.tail*.24+ny*1.9,x+nx*1.3,y+ny*1.3);
-  ctx.lineTo(x-nx*1.3,y-ny*1.3);
-  ctx.quadraticCurveTo(x-m.dx*m.tail*.24-nx*1.5,y-m.dy*m.tail*.24-ny*1.5,tx,ty);ctx.fill();
-  ctx.fillStyle=m.warm?"rgba(255,232,176,"+opacity+")":"rgba(234,245,255,"+opacity+")";
-  ctx.beginPath();ctx.arc(x,y,1.55,0,TAU);ctx.fill();
+  pen.fillStyle=g;pen.beginPath();pen.moveTo(tx,ty);
+  pen.quadraticCurveTo(x-m.dx*m.tail*.24+nx*1.9,y-m.dy*m.tail*.24+ny*1.9,x+nx*1.3,y+ny*1.3);
+  pen.lineTo(x-nx*1.3,y-ny*1.3);
+  pen.quadraticCurveTo(x-m.dx*m.tail*.24-nx*1.5,y-m.dy*m.tail*.24-ny*1.5,tx,ty);pen.fill();
+  pen.fillStyle=m.warm?"rgba(255,232,176,"+opacity+")":"rgba(234,245,255,"+opacity+")";
+  pen.beginPath();pen.arc(x,y,1.55,0,TAU);pen.fill();
  }
 }
 function sparkle(x,y,r,alpha,warm=false){
@@ -366,6 +376,7 @@ function render(t){
 addEventListener("scroll",updateScroll,{passive:true});addEventListener("resize",resize);
 reduced.addEventListener("change",()=>{updateScroll();hidePreview();draw();});
 resize();requestAnimationFrame(render);
+
 
 
 

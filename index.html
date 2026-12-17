@@ -9,15 +9,33 @@
   <link rel="preload" href="ciel-galaxie-dessin-2d-v4.webp" as="image">
   <link rel="stylesheet" href="style.css">
   <script src="worlds.js?v=canva-768p-1" defer></script>
-  <link rel="stylesheet" href="ciel-galaxie-v2.css?v=6">
-  <script src="app-galaxie-v2.js?v=6" defer></script>
+  <link rel="stylesheet" href="ciel-galaxie-v2.css?v=7">
+  <script src="app-galaxie-v2.js?v=7" defer></script>
+  <script src="ambiance.js?v=7" defer></script>
 </head>
 <body>
   <div class="sky-backdrop" aria-hidden="true">
     <div class="sky-photo"></div>
     <canvas id="sky"></canvas>
+    <canvas id="meteors"></canvas>
     <div class="sky-shade"></div>
   </div>
+  <div class="immersion-controls" aria-label="Commandes d’immersion">
+    <button id="sound-toggle" type="button" aria-label="Musique" aria-pressed="false" title="Activer la musique">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 9v6h4l5 4V5L7 9z"/><path class="sound-waves" d="M15 9a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12"/><path class="sound-muted" d="m16 9 5 6m0-6-5 6"/>
+      </svg>
+    </button>
+    <button id="fullscreen-toggle" type="button" aria-label="Immersion complète" title="Immersion complète">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path class="enter-fullscreen" d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/>
+        <path class="exit-fullscreen" d="M9 4v5H4m16 0h-5V4m0 16v-5h5m-16 0h5v5"/>
+      </svg>
+      <span class="fullscreen-label">Immersion complète</span>
+    </button>
+  </div>
+  <p id="immersion-status" class="immersion-status" role="status" hidden></p>
+  <audio id="theme-audio" src="zetoiles-ouverture.mp3" preload="auto" loop></audio>
   <main>
     <section class="sky-journey" id="carte" aria-label="Carte céleste interactive">
       <div class="sky-stage" id="sky-stage">
@@ -72,6 +90,7 @@
   </dialog>
 </body>
 </html>
+
 
 
 

@@ -63,6 +63,35 @@ main{position:relative;z-index:1}
   .ad-inner{opacity:1;transform:none}
   .sky-backdrop #sky,#constellation-targets{opacity:1}
 }
+/* Les étoiles filantes restent visibles derrière les sections suivantes. */
+.sky-backdrop #meteors{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none}
+.immersion-controls{
+  position:fixed;top:max(18px,env(safe-area-inset-top));right:max(18px,env(safe-area-inset-right));
+  z-index:20;display:flex;align-items:center;gap:7px
+}
+.immersion-controls button{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  min-height:40px;padding:8px 11px;color:#e3edff;background:rgba(13,23,49,.78);
+  border:1px solid rgba(169,213,255,.52);border-radius:8px;cursor:pointer;
+  font-family:inherit;font-weight:600;font-size:12px;line-height:1.2;box-shadow:0 2px 12px #080d2055
+}
+.immersion-controls button:hover,.immersion-controls button:focus-visible{
+  background:#243760;border-color:#c5e1ff;outline:2px solid #a9d5ff;outline-offset:2px
+}
+.immersion-controls svg{width:21px;height:21px;flex:none}
+.sound-waves,.exit-fullscreen{display:none}
+#sound-toggle[aria-pressed="true"] .sound-waves,.immersion-controls [data-fullscreen="true"] .exit-fullscreen{display:initial}
+#sound-toggle[aria-pressed="true"] .sound-muted,.immersion-controls [data-fullscreen="true"] .enter-fullscreen{display:none}
+.immersion-status{
+  position:fixed;top:66px;right:18px;z-index:21;max-width:min(290px,calc(100vw - 36px));
+  padding:10px 13px;color:#eaf3ff;background:#152344;border:1px solid #829bc9;border-radius:6px;font-size:13px
+}
+@media(max-width:600px){
+  .immersion-controls{top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right))}
+  .fullscreen-label{display:none}
+  .immersion-controls button{min-width:40px;padding:8px}
+}
+
 
 
 

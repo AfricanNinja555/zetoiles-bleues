@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="ciel-galaxie-v2.css?v=16">
   <link rel="stylesheet" href="parcours.css?v=17">
   <script src="app-galaxie-v2.js?v=16" defer></script>
-  <script src="parcours.js?v=16" defer></script>
+  <script src="parcours18.js" defer></script>
   <script src="ambiance.js?v=8" defer></script>
   <noscript><style>
     #experience .sky-journey{height:auto}
@@ -20,6 +20,8 @@
     .map-layer{display:none}.logo-reveal,.feature-film{position:relative;opacity:1;pointer-events:auto}
     .logo-reveal{min-height:45vh}.feature-film{height:80vh}
   </style></noscript>
+<link rel="stylesheet" href="album18.css">
+<script src="album18.js" defer></script>
 </head>
 <body>
   <div class="sky-backdrop" aria-hidden="true">
@@ -95,8 +97,8 @@
           </div>
         </div>
         <div class="feature-film" id="publicite" aria-label="Film publicitaire" inert hidden>
-          <video id="main-film" data-src="film-publicitaire-v16.mp4" poster="affiche-film-v16.webp" playsinline muted controls preload="none" aria-label="Film publicitaire Zétoiles bleues"></video>
-          <span class="film-tag">Film publicitaire · 2 min 40</span>
+          <video id="main-film" data-src="anniversaire-bd.mp4" poster="zb-anniv.webp" playsinline muted controls preload="none" aria-label="Film publicitaire Zétoiles bleues"></video>
+          <span class="film-tag">L’anniversaire · 30 s</span>
           <div class="film-actions">
             <button type="button" class="film-skip" id="film-sound" aria-pressed="false">Activer le son</button>
             <button type="button" class="film-skip" id="film-skip">Passer la vidéo →</button>
@@ -105,170 +107,32 @@
         </div>
       </div>
     </section>
-    <section id="histoire" class="comic-section" aria-labelledby="comic-title">
-      <div class="comic-inner">
-        <header class="comic-scene comic-heading">
-          <div class="scene-content">
-            <span class="comic-issue">Zétoiles bleues · Planche 01</span>
-            <h2 id="comic-title">Une envie, un costume</h2>
-            <p>Un comptoir pour louer des tenues et des équipements pour enfants pendant les courses. Les familles évitent un détour, Carrefour teste une nouvelle source de commissions.</p>
-          </div>
-        </header>
-        <div class="comic-panels">
-          <div class="comic-scene">
-            <div class="scene-content">
-              <article class="comic-panel">
-                <div class="comic-art panel-one" role="img" aria-label="Une enfant et son parent choisissent une tenue."></div>
-                <div class="panel-text"><span class="speech">« Je choisis celui-là ! »</span><h3>01 · Choisir</h3><p>Une tenue adaptée à la taille, à l’envie et à l’occasion.</p></div>
-              </article>
-            </div>
-          </div>
-          <div class="comic-scene">
-            <div class="scene-content">
-              <article class="comic-panel">
-                <div class="comic-art panel-two" role="img" aria-label="Une employée remet le costume au parent."></div>
-                <div class="panel-text"><span class="speech">« On t’explique tout. »</span><h3>02 · Louer</h3><p>Le costume et ses accessoires sont remis avec les conditions de retour.</p></div>
-              </article>
-            </div>
-          </div>
-          <div class="comic-scene">
-            <div class="scene-content">
-              <article class="comic-panel">
-                <div class="comic-art panel-three" role="img" aria-label="Des enfants costumés jouent pendant une fête."></div>
-                <div class="panel-text"><span class="speech">« À moi de jouer ! »</span><h3>03 · S’exprimer</h3><p>Pour une fête ou des vacances, l’enfant explore le rôle qui lui plaît.</p></div>
-              </article>
-            </div>
-          </div>
-          <div class="comic-scene">
-            <div class="scene-content">
-              <article class="comic-panel">
-                <div class="comic-art panel-four" role="img" aria-label="La tenue est rapportée au comptoir."></div>
-                <div class="panel-text"><span class="speech">« Et demain, un autre rôle. »</span><h3>04 · Rendre</h3><p>La tenue revient au comptoir pour contrôle et entretien.</p></div>
-              </article>
-            </div>
-          </div>
-        </div>
-        <section class="pitch-chapter" aria-labelledby="products-title">
-          <header class="chapter-heading">
-            <span class="comic-issue">Les produits · à découvrir</span>
-            <h2 id="products-title">Trois façons de se lancer</h2>
-            <p>Pour les enfants, des vêtements de cérémonie, des déguisements et du matériel sportif à louer. Le catalogue peut évoluer selon les tailles et les occasions.</p>
-          </header>
-          <div class="product-grid">
-            <article class="product-card">
-              <img src="tenue-ceremonie-v16.webp" alt="Enfant devant des costumes de cérémonie présentés sur un portant" loading="lazy">
-              <div><span class="product-kind">Cérémonie</span><h3>La tenue de fête</h3><p>Veste, pantalon et accessoires pour une occasion spéciale.</p><details><summary>Voir le contenu du kit</summary><p>Veste et pantalon assortis. Nœud papillon proposé selon disponibilité.</p></details></div>
-            </article>
-            <article class="product-card">
-              <img src="assets/selection_pirate.webp" alt="Illustration d’un enfant en costume de pirate" loading="lazy">
-              <div><span class="product-kind">Déguisement</span><h3>Le pirate</h3><p>Un costume pour inventer une aventure le temps d’une fête.</p><button type="button" class="product-open" data-world="pirate">Découvrir le kit ↗</button></div>
-            </article>
-            <article class="product-card">
-              <img src="assets/01_skieur_plan01.webp" alt="Illustration d’un enfant équipé pour le ski" loading="lazy">
-              <div><span class="product-kind">Sport</span><h3>Le skieur</h3><p>Tenue et équipement adaptés à la taille et à la pratique.</p><button type="button" class="product-open" data-world="skieur">Découvrir le kit ↗</button></div>
-            </article>
-          </div>
-          <p class="fine-print">Visuels de présentation. Disponibilité et conditions des équipements à confirmer lors du pilote.</p>
-        </section>
-
-        <section class="pitch-chapter" aria-labelledby="market-title">
-          <header class="chapter-heading">
-            <span class="comic-issue">Planche 02 · Le marché</span>
-            <h2 id="market-title">Des usages déjà visibles</h2>
-            <p>Des offres comparables existent. Notre pari consiste à réunir location, reprise et vente pour les enfants dans un même parcours.</p>
-          </header>
-          <div class="evidence-grid">
-            <article class="evidence-card">
-              <strong class="evidence-number">7,2 %</strong>
-              <h3>de seconde main</h3>
-              <p>Part des volumes de textiles, linge et chaussures vendus en France en 2025, selon Refashion.</p>
-              <a href="https://pro.refashion.fr/actualite/filiere/barometre-annuel-refashion-2025" target="_blank" rel="noopener">Refashion · 2025 ↗</a>
-              <div class="market-track" role="img" aria-label="7,2 % des volumes pour la seconde main"><span style="--portion:7.2%"></span></div>
-            </article>
-            <article class="evidence-card">
-              <strong class="evidence-number">312</strong>
-              <h3>abonnements souscrits</h3>
-              <p>Kiabi visait 300 clients lors d’un test de location dans trois magasins en 2022.</p>
-              <a href="https://www.kiabi.com/kiabi-data/fr_FR/landing-pages/afbw/pdf/DPEF_Kiabi_2022.pdf#page=23" target="_blank" rel="noopener">Kiabi · DPEF 2022 ↗</a>
-            </article>
-            <article class="evidence-card">
-              <strong class="evidence-number">110 €</strong>
-              <h3>le pack ski enfant</h3>
-              <p>Prix saisonnier affiché pour le pack 6–11 ans par Decathlon en 2025–2026. Offre régionale, tarif historique.</p>
-              <a href="https://www.decathlon.fr/location-ski-enfant_lp-BJR1QB" target="_blank" rel="noopener">Decathlon · saison 2025–2026 ↗</a>
-            </article>
-          </div>
-          <p class="fine-print">Ces données portent sur des périmètres différents. Elles attestent l’existence d’offres proches et ne mesurent pas la demande pour Zétoiles bleues.</p>
-        </section>
-
-        <section class="pitch-chapter" aria-labelledby="partner-title">
-          <header class="chapter-heading">
-            <span class="comic-issue">Planche 03 · Le partenariat</span>
-            <h2 id="partner-title">Une offre à tester ensemble</h2>
-            <p>Un espace de location pour vêtements de cérémonie, déguisements et équipements sportifs pour enfants. Les particuliers peuvent aussi proposer leurs articles à la reprise.</p>
-          </header>
-          <div class="benefit-grid">
-            <article><h3>Pour les familles</h3><p>Choisir la bonne taille pour une occasion, louer, rendre ou acheter une pièce. Les articles repris sont contrôlés, nettoyés et remis en circulation si leur état le permet.</p></article>
-            <article class="benefit-partner"><h3>Pour Carrefour</h3><p>Tester un service visible en hypermarché, percevoir une commission sur les transactions et orienter les familles vers les rayons utiles. Le trafic supplémentaire reste à mesurer.</p></article>
-          </div>
-          <div class="comparison">
-            <h3>Ce qui distingue notre proposition</h3>
-            <p>Les acteurs existants montrent que certains usages sont déjà explorés.</p>
-            <div class="comparison-table">
-              <table>
-                <thead><tr><th>Offre observée</th><th>Périmètre présenté</th></tr></thead>
-                <tbody>
-                  <tr><th>Kiabi · 2022</th><td>Test de location de vêtements par abonnement.</td></tr>
-                  <tr><th>Decathlon · 2025–2026</th><td>Location saisonnière de packs de ski enfant.</td></tr>
-                  <tr><th>Notre proposition</th><td>Réunir cérémonie, déguisements, sport et reprise dans un comptoir en hypermarché.</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <p>Notre différence proposée tient au parcours commun et au pilote financé. L’exclusivité se négocierait sur une durée et un périmètre définis.</p>
-          </div>
-          <aside class="partner-note"><strong>Une orientation cohérente</strong><p>Carrefour indique avoir réalisé 6,9 M€ de chiffre d’affaires en 2025 avec ses corners Seconde Vie, sur d’autres catégories. Zétoiles bleues propose une extension à tester dans l’univers enfant.</p><a href="https://www.carrefour.com/sites/default/files/2026-03/CFR2025_URD_FR_PDF_MEL_270326_3.pdf#page=146" target="_blank" rel="noopener">Carrefour · document 2025 ↗</a></aside>
-        </section>
-
-        <section class="pitch-chapter" aria-labelledby="journey-title">
-          <header class="chapter-heading">
-            <span class="comic-issue">Planche 04 · Le parcours en magasin</span>
-            <h2 id="journey-title">Une seule adresse pour tout faire</h2>
-            <p>Les parents choisissent, retirent et rendent la tenue pendant leurs courses. Chaque retrait ou retour crée un contact avec le magasin, parfois au cours d’une visite déjà prévue.</p>
-          </header>
-          <div class="pilot-steps">
-            <article><b>01</b><h3>Choisir</h3><p>Réserver une tenue en ligne ou demander conseil au comptoir.</p></article>
-            <article><b>02</b><h3>Retirer</h3><p>Récupérer le kit pendant les courses et découvrir les articles utiles à proximité.</p></article>
-            <article><b>03</b><h3>Rapporter</h3><p>Déposer la tenue au même endroit. Contrôle, entretien et remise en circulation.</p></article>
-          </div>
-          <div class="shopper-evidence">
-            <div class="shopper-stat"><strong>82 %</strong><span>des répondants déclarent décider d’acheter des produits sur le lieu de vente.</span><div class="market-track"><span style="--portion:82%"></span></div></div>
-            <div class="shopper-stat"><strong>74 %</strong><span>citent l’hypermarché parmi les formats privilégiés pour leurs courses alimentaires.</span><div class="market-track"><span style="--portion:74%"></span></div></div>
-          </div>
-          <p class="fine-print">Source déclarative, enquête en ligne auprès de 1 500 responsables des achats en France, 18–70 ans, avril 2024. Ces réponses ne prédisent pas les achats supplémentaires liés à notre service. <a href="https://www.imediacenter.com/article/etude-shopper-trends-2024/" target="_blank" rel="noopener">Shopper Trends · Imediacenter, Publicis Media et Epsilon ↗</a></p>
-        </section>
-
-        <section class="pitch-chapter" aria-labelledby="pilot-plan-title">
-          <header class="chapter-heading">
-            <span class="comic-issue">Planche 05 · Le pilote proposé</span>
-            <h2 id="pilot-plan-title">5 magasins, 4 mois</h2>
-            <p>Nous proposons un hypermarché par métropole, à confirmer ensemble. L’installation serait financée par Zétoiles bleues.</p>
-          </header>
-          <div class="city-list" aria-label="Métropoles proposées"><span>Paris</span><span>Lyon</span><span>Lille</span><span>Bordeaux</span><span>Toulouse</span></div>
-          <div class="pilot-steps">
-            <article><b>01</b><h3>Installer</h3><p>Corner, stock initial et formation à notre charge. Organisation des retours définie avec chaque magasin.</p></article>
-            <article><b>02</b><h3>Mesurer</h3><p>Suivre les locations, ventes, retours, coûts, satisfaction et fréquentation du rayon.</p></article>
-            <article><b>03</b><h3>Décider</h3><p>Comparer aux objectifs convenus. Une exclusivité limitée au pilote et au périmètre négocié peut être proposée.</p></article>
-          </div>
-        </section>
-
-        <section class="pitch-chapter" aria-labelledby="economy-title">
-          <header class="chapter-heading">
-            <span class="comic-issue">Planche 06 · Simulation</span>
-            <h2 id="economy-title">Le modèle économique</h2>
-            <p>Faites varier les locations mensuelles par magasin pour explorer trois niveaux d’activité. Tous les montants ci-dessous sont des hypothèses HT.</p>
-          </header>
-          <div class="simulator">
-            <div class="sim-controls">
+    <section id="histoire" class="album" aria-labelledby="comic-title"><article class="feuille ouverture" id="page-1" aria-label="1 · Une envie, un costume"><div class="papier">
+<div class="debut"><div class="encre"><em>Le lendemain de la fête…</em><h2 id="comic-title">Une envie,<br><strong>un costume</strong></h2>
+<p>Samedi, Inès a sauvé la cour. Lundi, sa cape attend déjà la prochaine fête.</p></div><button type="button" data-world="super-heroine" aria-label="Découvrir Super-héroïne" class="actor heroine" style="--hue:#13ccb9"><img src="zb-heroine.webp" alt="Super-héroïne" width="1024" height="1536" loading="lazy"><span>Super-héroïne ↗</span></button><div class="bulle">Et si demain,<br>je faisais du ski ?</div></div>
+<div class="duo"><div class="case ciel"><h3>Un achat pour une journée ?</h3><p>Une fête, un mariage, une classe de neige… À la prochaine occasion, la tenue sera peut-être trop petite.</p></div><div class="case soleil"><h3>On peut le louer !</h3><p>Avec Zétoiles bleues, les parents louent la tenue à la bonne taille et la rendent pendant leurs courses chez Carrefour.</p></div></div></div><footer><b>★ Zétoiles bleues</b><span>Une envie, un costume</span><b>01 / 09</b></footer></article>
+<article class="feuille gamme" id="page-2" aria-label="2 · Trois occasions"><div class="papier">
+<div class="bande"><h2>Et demain, je serai…</h2><em>La collection</em></div>
+<div class="casting"><button type="button" data-world="pirate" aria-label="Découvrir Pirate" class="actor pirate" style="--hue:#ff872d"><img src="zb-pirate.webp" alt="Pirate" width="1024" height="1536" loading="lazy"><span>Pirate ↗</span></button><button type="button" data-world="magicienne" aria-label="Découvrir Magicienne" class="actor magicienne" style="--hue:#ed4698"><img src="zb-magicienne.webp" alt="Magicienne" width="1024" height="1536" loading="lazy"><span>Magicienne ↗</span></button><div class="actor ceremonie" style="--hue:#d24952"><img src="zb-ceremonie.webp" alt="Cérémonie" width="1024" height="1536" loading="lazy"><span>Cérémonie</span></div><button type="button" data-world="skieur" aria-label="Découvrir Skieur" class="actor skieur" style="--hue:#40cafa"><img src="zb-skieur.webp" alt="Skieur" width="1024" height="1536" loading="lazy"><span>Skieur ↗</span></button></div>
+<div class="recit"><b>Pour jouer</b> Un tricorne et une carte au trésor, une robe et une baguette. <b>Pour fêter</b> Une veste, un pantalon et un nœud papillon. <b>Pour bouger</b> Une combinaison, des gants et du matériel de ski adapté.</div>
+<div class="ruban"><span>La famille choisit la taille et la durée.</span><span>Elle peut aussi acheter une pièce de seconde main.</span></div></div><footer><b>★ Zétoiles bleues</b><span>Trois occasions</span><b>02 / 09</b></footer></article>
+<article class="feuille trajet" id="page-3" aria-label="3 · Le parcours en magasin"><div class="papier">
+<div class="bande"><h2>Au détour des courses</h2><em>Le parcours client</em></div>
+<div class="cinema"><div class="pellicule"><div><b>01</b> En ligne ou sur place, les parents choisissent la tenue et la réservent.</div><div><b>02</b> Au comptoir, ils vérifient la taille et repartent avec le kit.</div><div><b>03</b> Au retour, notre équipe contrôle les pièces et prend en charge le nettoyage.</div></div>
+<div class="ecran"><video id="client-film" preload="none" playsinline controls poster="affiche-film-v16.webp" src="film-publicitaire-v16.mp4" aria-label="Démonstration du parcours client"></video><button type="button" id="voir-film"><span>▶</span> Voir le parcours · 2 min 40</button></div></div>
+<div class="recit">Le même comptoir pour retirer et rendre. <b>Un détour en moins pour les parents.</b></div></div><footer><b>★ Zétoiles bleues</b><span>Le parcours en magasin</span><b>03 / 09</b></footer></article>
+<article class="feuille marche" id="page-4" aria-label="4 · La concurrence"><div class="papier">
+<div class="bande"><h2>Pourquoi ici ?</h2><em>Les offres voisines</em></div>
+<div class="duo"><div class="case soleil"><h3>Chez Kiabi</h3><strong class="chiffre" data-n="312">312</strong><p>clients ont souscrit à l’offre de location de vêtements testée en 2022. L’objectif initial était de 300.</p><a href="https://www.kiabi.com/kiabi-data/fr_FR/landing-pages/afbw/pdf/DPEF_Kiabi_2022.pdf#page=23" target="_blank" rel="noopener">Kiabi · DPEF 2022 ↗</a></div>
+<div class="case ciel"><h3>Chez Decathlon</h3><strong class="chiffre" data-n="110" data-unit=" €">110 €</strong><p>pour une saison de ski, avec skis, chaussures et bâtons pour les 6–11 ans. Offre Rhône-Alpes 2025–2026.</p><a href="https://www.decathlon.fr/location-ski-enfant_lp-BJR1QB" target="_blank" rel="noopener">Decathlon · saison 2025–2026 ↗</a></div></div>
+<div class="estrade"><button type="button" data-world="shogun" aria-label="Découvrir Shogun" class="actor shogun" style="--hue:#f34b4b"><img src="zb-shogun.webp" alt="Shogun" width="1024" height="1536" loading="lazy"><span>Shogun ↗</span></button><div><h3>Le pari Carrefour</h3><p>Réunir les déguisements, la cérémonie, le sport et la reprise au même endroit, là où les familles font déjà leurs courses.</p><small>Ces exemples montrent des usages proches. Le test doit établir la demande locale.</small></div></div></div><footer><b>★ Zétoiles bleues</b><span>La concurrence</span><b>04 / 09</b></footer></article>
+<article class="feuille panier" id="page-5" aria-label="5 · Les visites et le panier"><div class="papier">
+<div class="vitrine"><img src="zb-magasin.webp" width="1672" height="941" loading="lazy" alt="Inès et sa mère découvrent le comptoir de location en faisant leurs courses."><em>Au rayon fruits et légumes…</em><span class="bulle">C’est celle-là !</span></div>
+<div class="duo"><div class="case ciel"><h2>Deux contacts</h2><p>Un retrait et un retour. Dans l’enquête Shopper Trends, <b>82 %</b> des répondants disent décider d’achats sur place.</p><div class="jauge"><i></i></div><small>1 500 responsables des achats, France, avril 2024. Ce taux ne mesure pas les achats supplémentaires.</small><a href="https://www.imediacenter.com/article/etude-shopper-trends-2024/" target="_blank" rel="noopener">Shopper Trends · Imediacenter, Publicis Media et Epsilon ↗</a></div>
+<div class="case soleil"><h3>Et dans le panier ?</h3><p>Sur <b id="contacts">4 000</b> contacts possibles, quelle part donnerait lieu à un achat de 18 € ?</p><label for="basket-range">Hypothèse <output id="basket-rate">25 %</output></label><input id="basket-range" type="range" min="0" max="40" step="5" value="25"><strong id="basket-total" aria-live="polite">18 000 €</strong><small>Ventes associées simulées sur quatre mois. Une partie des achats était peut-être déjà prévue.</small></div></div></div><footer><b>★ Zétoiles bleues</b><span>Les visites et le panier</span><b>05 / 09</b></footer></article>
+<article class="feuille argent" id="page-6" aria-label="6 · La commission"><div class="papier">
+<div class="bande"><h2>Que gagne Carrefour ?</h2><em>Simulation HT</em></div>
+<div class="calcul"><div class="revenu"><button type="button" data-world="martienne" aria-label="Découvrir Martienne" class="actor martienne" style="--hue:#9d59ff"><img src="zb-martienne.webp" alt="Martienne" width="1024" height="1536" loading="lazy"><span>Martienne ↗</span></button><div><h3>20 % proposés</h3><p>Sur une location à 25 €, vous percevez 5 €. Sur une vente à 29 €, vous percevez 5,80 €.</p><p>Hypothèse de travail pour cinq magasins pendant quatre mois, avec une vente pour dix locations.</p></div></div><div class="fond"><div class="sim-controls">
               <label for="rental-range">Locations par magasin et par mois <output id="rental-value">100</output></label>
               <input id="rental-range" type="range" min="50" max="150" step="10" value="100">
               <div class="scenario-buttons" aria-label="Scénarios">
@@ -279,75 +143,38 @@
             </div>
             <div class="sim-metrics" aria-live="polite">
               <div><span>Locations sur 4 mois</span><strong id="sim-rentals">2 000</strong></div>
-              <div><span>Commission partenaire</span><strong id="sim-partner">11 160 €</strong></div>
+              <div><span>Commission Carrefour</span><strong id="sim-partner">11 160 €</strong></div>
               <div><span>Contribution Zétoiles*</span><strong id="sim-margin">2 940 €</strong></div>
             </div>
             <div class="chart-area" aria-label="Comparaison des commissions selon le scénario">
-              <h3>Commission du partenaire sur le pilote</h3>
+              <h3>Commission brute sur les 4 mois</h3>
               <div class="chart-row"><span>Prudent</span><div class="chart-track"><i style="--bar:33.33%"></i></div><b>5 580 €</b></div>
               <div class="chart-row"><span>Central</span><div class="chart-track"><i style="--bar:66.67%"></i></div><b>11 160 €</b></div>
               <div class="chart-row"><span>Soutenu</span><div class="chart-track"><i style="--bar:100%"></i></div><b>16 740 €</b></div>
-            </div>
-            <div class="basket-sim">
-              <h3>Achats complémentaires possibles</h3>
-              <p>Exemple à tester. Un retrait et un retour créent jusqu’à deux occasions de contact par location.</p>
-              <label for="basket-range">Contacts donnant lieu à un achat complémentaire <output id="basket-rate">25 %</output></label>
-              <input id="basket-range" type="range" min="0" max="40" step="5" value="25">
-              <div class="basket-result" aria-live="polite"><strong id="basket-total">18 000 €</strong><span> de ventes complémentaires brutes simulées sur 4 mois</span></div>
-              <p class="fine-print">Calcul illustratif · 2 contacts par location × taux choisi × 18 € par achat. Contacts et achats peuvent coïncider avec des courses prévues. Le chiffre d’affaires réellement additionnel devra être mesuré.</p>
             </div>
             <details class="assumptions">
               <summary>Voir les hypothèses et le calcul</summary>
               <p>5 magasins × 4 mois. Location moyenne 25 € HT, vente moyenne 29 € HT, une vente pour dix locations et commission partenaire de 20 % sur chaque transaction.</p>
               <p>Pour Zétoiles bleues, coût variable estimé de 10 € par location et 16 € par vente. Installation 2 500 € par magasin, accompagnement 300 € par magasin et par mois, soit 18 500 € de coûts fixes pour le pilote.</p>
               <p>Contribution = recettes après commissions et coûts variables, moins ces coûts fixes. Hors frais généraux, financement et impôts. Avec ces seules hypothèses, le seuil est d’environ 87 locations par magasin et par mois. Les coûts, volumes et taux restent à valider.</p>
-            </details>
-            <p class="fine-print">* Contribution indicative avant frais généraux, financement et impôts. La commission est un revenu brut du partenaire, avant ses éventuels coûts internes.</p>
-          </div>
-        </section>
-
-        <section class="pitch-chapter" aria-labelledby="proof-title">
-          <header class="chapter-heading">
-            <span class="comic-issue">Planche 07 · Démonstration</span>
-            <h2 id="proof-title">À quoi ressemblera le bilan ?</h2>
-            <p>Exemple fictif d’un tableau de suivi en ligne. Ces résultats illustrent le format du bilan et ne représentent aucune vente réalisée.</p>
-          </header>
-          <div class="simulator">
-            <div class="sim-metrics">
-              <div><span>Réservations simulées</span><strong>120</strong></div>
-              <div><span>Retours contrôlés simulés</span><strong>102</strong></div>
-              <div><span>En cours simulées</span><strong>18</strong></div>
-            </div>
-            <div class="example-quotes">
-              <blockquote>« J’ai pu changer de tenue pour le carnaval. » <cite>Parent fictif · exemple de retour</cite></blockquote>
-              <blockquote>« J’ai aimé essayer les deux tailles. » <cite>Parent fictif · exemple de retour</cite></blockquote>
-            </div>
-          </div>
-          <aside class="partner-note"><strong>Mesurer aussi le réemploi</strong><p>Compter les articles repris, remis en état et reloués. Suivre lavage, transport et durée de vie pour évaluer l’impact. Une fabrication au Portugal est envisagée, sous réserve de vérification des fournisseurs.</p><a href="https://infos.ademe.fr/lettre-recherche-octobre-2026/la-recherche-au-service-dune-industrie-textile-generant-moins-dimpacts-environnementaux/" target="_blank" rel="noopener">ADEME · modèles circulaires ↗</a></aside>
-        </section>
-        <details class="speaker-notes">
-          <summary>Trame orale pour le directeur innovation</summary>
-          <p>« Vous accueillez déjà les familles pour leurs courses. Nous proposons de réunir au même endroit la location de tenues, de costumes et de matériel sportif pour enfants. Les parents peuvent retirer et rendre leur kit pendant leurs courses. »</p>
-          <p>« Vous percevez une commission sur les transactions. Les passages peuvent aussi créer des occasions d’achats complémentaires, que nous mesurerons ensemble. Nous finançons l’installation du test dans cinq hypermarchés pendant quatre mois et proposons une exclusivité à définir. »</p>
-          <p>« Validons les magasins, les coûts, les indicateurs et les conditions du pilote. À son terme, nous déciderons ensemble de la suite. »</p>
-        </details>
-        <section class="comic-scene" aria-labelledby="decision-title">
-          <div class="scene-content">
-            <div class="comic-decision">
-              <div><span class="comic-issue">Dernière case</span><h2 id="decision-title">Et si on testait ?</h2><p>Décidons ensemble du périmètre des cinq magasins, des indicateurs et des conditions du pilote de quatre mois.</p></div>
-              <button type="button" id="pilot-open">Préparer la décision <span aria-hidden="true">→</span></button>
-            </div>
-            <nav class="comic-nav" aria-label="Navigation de la présentation">
-              <a href="#carte">↑ Retour au ciel</a>
-              <a href="#film-repere" data-replay-film>Revoir le film ↗</a>
-              <button class="index-trigger" id="index-trigger" type="button" aria-haspopup="dialog">Les univers <span aria-hidden="true">↗</span></button>
-              <a href="bd.html">Ouvrir la BD séparément ↗</a>
-            </nav>
-          </div>
-        </section>
-      </div>
-    </section>
-  </main>
+            </details></div></div>
+<div class="recit"><b>Seuil estimé pour Zétoiles bleues</b> 87 locations par magasin et par mois. <small>* Avant frais généraux, financement et impôts. Carrefour doit déduire ses coûts internes de la commission brute. Les achats associés sont exclus.</small></div></div><footer><b>★ Zétoiles bleues</b><span>La commission</span><b>06 / 09</b></footer></article>
+<article class="feuille atelier" id="page-7" aria-label="7 · La seconde vie"><div class="papier">
+<div class="bande"><h2>La cape reprend du service</h2></div>
+<div class="vitrine"><img src="zb-atelier.webp" width="1672" height="941" loading="lazy" alt="Une couturière répare l’étoile de la cape avant de la remettre sur le portant."><em>Quelques points plus tard…</em></div>
+<div class="duo"><div class="case soleil"><h3>Reprendre et réparer</h3><p>Nous proposons de racheter les articles en bon état aux familles. Après contrôle, entretien et réparation, les pièces conformes repartent en location ou en vente.</p></div><div class="case ciel"><h3>Compter les usages</h3><p>En 2025, la seconde main représentait 7,2 % des volumes de textiles, linge et chaussures vendus en France. Suivons les pièces relouées, les lavages et les transports.</p><a href="https://pro.refashion.fr/actualite/filiere/barometre-annuel-refashion-2025" target="_blank" rel="noopener">Refashion · 2025 ↗</a></div></div></div><footer><b>★ Zétoiles bleues</b><span>La seconde vie</span><b>07 / 09</b></footer></article>
+<article class="feuille test" id="page-8" aria-label="8 · Le test en magasin"><div class="papier">
+<div class="estrade"><div><em>Proposition de pilote exclusif</em><h2>5 hypermarchés<br><strong>4 mois</strong></h2><p>Paris, Lille, Lyon, Bordeaux et Toulouse. Un site par métropole, à choisir ensemble.</p></div><button type="button" data-world="pirate" aria-label="Découvrir Pirate" class="actor pirate" style="--hue:#ff872d"><img src="zb-pirate.webp" alt="Pirate" width="1024" height="1536" loading="lazy"><span>Pirate ↗</span></button></div>
+<div class="duo"><div class="case ciel"><h3>Notre engagement</h3><p>Zétoiles bleues finance l’installation du comptoir, fournit le stock et forme les équipes. Nous gérons l’entretien, les relances et le suivi des pièces manquantes.</p></div><div class="case soleil"><h3>Votre engagement</h3><p>Carrefour choisit l’emplacement et un référent par site. Nous convenons ensemble du temps en magasin, de la garantie éventuelle et des conditions de retour.</p></div></div>
+<div class="recit"><b>Chaque mois</b> Comparons les achats et la fréquentation avec des magasins témoins. Suivons aussi les retards, les pertes et les coûts réels par location.</div></div><footer><b>★ Zétoiles bleues</b><span>Le test en magasin</span><b>08 / 09</b></footer></article>
+<article class="feuille accord" id="page-9" aria-label="9 · La décision"><div class="papier">
+<div class="bande"><h2>À vous d’écrire la suite</h2></div>
+<div class="finale"><button type="button" data-world="super-heroine" aria-label="Découvrir Super-héroïne" class="actor heroine" style="--hue:#13ccb9"><img src="zb-heroine.webp" alt="Super-héroïne" width="1024" height="1536" loading="lazy"><span>Super-héroïne ↗</span></button><button type="button" data-world="martienne" aria-label="Découvrir Martienne" class="actor martienne" style="--hue:#9d59ff"><img src="zb-martienne.webp" alt="Martienne" width="1024" height="1536" loading="lazy"><span>Martienne ↗</span></button><button type="button" data-world="magicienne" aria-label="Découvrir Magicienne" class="actor magicienne" style="--hue:#ed4698"><img src="zb-magicienne.webp" alt="Magicienne" width="1024" height="1536" loading="lazy"><span>Magicienne ↗</span></button><div class="bulle">Et moi, je peux<br>louer la cape ?</div></div>
+<div class="duo"><div class="case ciel"><h3>À la fin du test</h3><p>Si le revenu net pour Carrefour, les retours et la satisfaction atteignent les seuils convenus, préparons le déploiement. Sinon, corrigeons le service ou arrêtons le test.</p></div>
+<div class="case soleil"><h3>Vous avez la priorité.</h3><p>Nous vous proposons l’exclusivité sur les cinq sites pendant quatre mois. Pouvons-nous désigner un responsable et choisir ensemble les magasins ?</p><button id="pilot-open" type="button">Préparer la décision <span>→</span></button></div></div></div><footer><b>★ Zétoiles bleues</b><span>La décision</span><b>09 / 09</b></footer></article>
+<nav class="retours"><a href="#carte">↑ Retour au ciel</a><a href="#film-repere" data-replay-film>Revoir l’anniversaire</a><button type="button" id="index-trigger" aria-haspopup="dialog">Les univers ↗</button></nav>
+<button type="button" id="guide-open" hidden aria-haspopup="dialog"><i>★</i> Plan · 15 min</button>
+<dialog id="guide" aria-labelledby="guide-title"><form method="dialog"><button aria-label="Fermer">×</button></form><h2 id="guide-title">Le pitch en 15 minutes</h2><a href="#carte"><b>00:00 · La carte et l’anniversaire</b><span>Invitez le directeur à choisir une étoile. Montrez une tenue, revenez au ciel et faites défiler jusqu’au logo. Lancez le son pour les 30 secondes de publicité.</span></a><a href="#page-1"><b>01:20 · Une envie, un costume</b><span>« Et vous, que feriez-vous de cette cape lundi matin ? » Laissez répondre. La même famille a besoin de trois tenues dans l’année et ne souhaite pas forcément les garder.</span></a><a href="#page-2"><b>02:10 · Trois occasions</b><span>Montrez le tricorne, puis le costume de cérémonie et les skis. Faites toucher un accessoire si vous en avez un. Annoncez la location à la durée et la possibilité d’acheter une pièce de seconde main.</span></a><a href="#page-3"><b>03:20 · Le parcours en magasin</b><span>Lancez les 2 min 40 de démonstration. Demandez ensuite où placer le comptoir pour qu’il reste visible sans gêner le flux des courses.</span></a><a href="#page-4"><b>06:20 · La concurrence</b><span>Kiabi a testé la location et Decathlon équipe les enfants. Ce qui nous intéresse chez vous, c’est la possibilité de réunir ces usages sur le trajet des courses.</span></a><a href="#page-5"><b>07:25 · Les visites et le panier</b><span>Distinguez contact et visite supplémentaire. Réglez le taux sur zéro pour isoler la commission. Proposez de comparer les tickets avec ceux de magasins témoins.</span></a><a href="#page-6"><b>08:40 · La commission</b><span>Passez de 50 à 100 locations. Dans le premier scénario, notre contribution est négative. Au centre, Carrefour touche 11 160 € bruts avant coûts internes. Demandez quel seuil justifierait pour eux un déploiement.</span></a><a href="#page-7"><b>10:40 · La seconde vie</b><span>Reprenez la cape du début. Présentez le rachat, le contrôle, le nettoyage et la remise en location. Comptez les usages par article avant de promettre un bénéfice environnemental.</span></a><a href="#page-8"><b>11:45 · Le test en magasin</b><span>Nous finançons l’installation. Qui peut porter le pilote chez vous ? Négociez la surface, le temps équipe et les seuils de décision. En cas de pertes répétées, on corrige ou on arrête.</span></a><a href="#page-9"><b>13:15 · La décision</b><span>L’exclusivité proposée porte sur le pilote. Sans engagement, nous restons libres de tester avec une autre enseigne. Demandez un accord de principe et la désignation d’un responsable.</span></a><a href="#page-9"><b>14:15 · Questions et conclusion</b><span>Gardez 45 secondes pour une objection. Reformulez la prochaine étape et le nom du référent. À 15 minutes, arrêtez le pitch. Le making-of reste à part.</span></a></dialog></section></main>
   <dialog id="pilot-dialog" class="pilot-dialog" aria-labelledby="pilot-title">
     <div class="pilot-content">
       <button type="button" id="pilot-close" class="close-control" aria-label="Fermer">×</button>

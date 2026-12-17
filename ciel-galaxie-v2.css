@@ -1,0 +1,29 @@
+/* Le ciel reste derrière toute la page, du premier plan au film. */
+:root{--angle:0rad;--sky-width:100vw;--sky-height:100vh;--sky-scale:1;--ink-comic:#111a39;--paper-comic:#eaf3ff;--gold-comic:#ffcc3b}
+body{background:transparent;isolation:isolate}
+.sky-backdrop{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#101b57}
+.sky-backdrop .sky-photo{z-index:0;left:50%;top:50%;width:var(--sky-width);height:var(--sky-height);background:#101b57 url("ciel-galaxie-dessinee-v2.webp") center/100% 100% no-repeat;transform:translate(-50%,-50%) translate(var(--drift-x,0px),var(--drift-y,0px)) rotate(var(--angle)) scale(calc(var(--sky-scale) * var(--sky-overscan,1.035)));will-change:transform}
+.sky-backdrop #sky{position:absolute;inset:0;z-index:1;width:100%;height:100%;pointer-events:none}
+.sky-backdrop .sky-shade{position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(8,15,43,.30),transparent 25%,transparent 60%,rgba(8,15,43,.36))}
+main{position:relative;z-index:1}
+.sky-stage{background:transparent;isolation:auto}
+.ad-section{background:transparent;padding-top:clamp(72px,12vh,140px)}
+.hero-copy h1,.ad-inner h2,.detail-copy h2,.dialog-top h2{font-style:italic;letter-spacing:-.06em;paint-order:stroke fill;-webkit-text-stroke:1px var(--ink-comic);text-shadow:2px 3px 0 var(--ink-comic),4px 5px 0 #536eb6,0 8px 24px #080d20}
+.hero-copy .eyebrow{width:max-content;padding:5px 10px;background:var(--gold-comic);color:var(--ink-comic);border:2px solid var(--ink-comic);box-shadow:3px 3px 0 var(--ink-comic);transform:rotate(-2deg)}
+.hero-copy .live-dot{background:var(--ink-comic);box-shadow:none}
+.hero-instruction{display:table;max-width:42ch;padding:8px 12px;color:var(--paper-comic);background:rgba(15,26,56,.82);border-left:3px solid #a9d5ff;background-image:radial-gradient(#a9d5ff25 .75px,transparent 1px);background-size:6px 6px}
+.brand span{font-style:italic;text-shadow:2px 2px 0 var(--ink-comic)}
+.index-trigger,.hover-preview,.index-dialog,.detail-dialog,.detail-media,.ad-frame{border-radius:3px;border:2px solid #829bc9;box-shadow:3px 3px 0 var(--ink-comic)}
+.index-trigger{background:rgba(14,22,44,.72)}
+.hover-preview>div:last-child,.detail-copy{background-image:radial-gradient(#a9d5ff24 .8px,transparent 1px);background-size:7px 7px}
+.hover-preview strong{font-style:italic}
+.detail-top,.dialog-top{border-bottom:1px solid #829bc960;padding-bottom:10px}
+.detail-copy .kit-label{color:var(--gold-comic)!important}
+.ad-inner h2{color:var(--paper-comic)}
+.ad-placeholder .frame-mark{color:var(--gold-comic)}
+.film-caption{margin-top:12px;color:#d9e6ff;font-size:13px;text-shadow:0 1px 5px var(--ink-comic)}
+.stage-footer{justify-content:flex-start}
+@media(max-width:700px){.hero-copy h1{-webkit-text-stroke:.6px var(--ink-comic);text-shadow:2px 2px 0 var(--ink-comic),3px 3px 0 #536eb6}.hero-instruction{padding:6px 9px}.hero-copy .eyebrow{padding:4px 8px}}
+@media(prefers-reduced-motion:reduce){.hero-copy .eyebrow{transform:none}.sky-backdrop .sky-photo{will-change:auto}}
+
+

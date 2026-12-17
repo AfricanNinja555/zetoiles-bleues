@@ -122,7 +122,9 @@ function resize(){
  updateScroll();draw();
 }
 function updateScroll(){
- const progress=clamp(scrollY/Math.max(1,journey.offsetHeight-height));
+ const scrollPosition=document.documentElement.classList.contains("presentation-mode")
+   ? document.querySelector("main").scrollTop : scrollY;
+ const progress=clamp(scrollPosition/Math.max(1,journey.offsetHeight-height));
  goal=reduced.matches?0:MAX_ANGLE*progress;
  const t=reduced.matches?1:clamp((progress-.56)/.38);
  const reveal=t*t*(3-2*t);
@@ -373,7 +375,9 @@ function render(t){
  if(!reduced.matches||angle!==0)draw();
  requestAnimationFrame(render);
 }
-addEventListener("scroll",updateScroll,{passive:true});addEventListener("resize",resize);
+addEventListener("scroll",updateScroll,{passive:true});
+document.querySelector("main").addEventListener("scroll",updateScroll,{passive:true});
+addEventListener("resize",resize);
 reduced.addEventListener("change",()=>{updateScroll();hidePreview();draw();});
 resize();requestAnimationFrame(render);
 

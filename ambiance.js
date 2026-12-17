@@ -67,33 +67,54 @@
   });
   if (wanted) playTheme();
 
+  const root = document.documentElement;
+  const viewport = document.querySelector("main");
   const currentFullscreen = () => document.fullscreenElement || document.webkitFullscreenElement;
+  const presentationActive = () => root.classList.contains("presentation-mode");
+  function enterPresentation() {
+    const position = window.scrollY;
+    root.classList.add("presentation-mode");
+    viewport.scrollTop = position;
+    window.dispatchEvent(new Event("resize"));
+    notice("Mode présentation activé. Les barres du navigateur peuvent rester visibles.");
+  }
+  function exitPresentation() {
+    const position = viewport.scrollTop;
+    root.classList.remove("presentation-mode");
+    window.scrollTo({ top: position, behavior: "instant" });
+    window.dispatchEvent(new Event("resize"));
+  }
   function syncFullscreen() {
-    const active = Boolean(currentFullscreen());
+    const active = Boolean(currentFullscreen()) || presentationActive();
     fullscreen.dataset.fullscreen = String(active);
-    const label = active ? "Quitter le plein écran" : "Immersion complète";
+    const label = presentationActive() ? "Quitter le mode présentation" : active ? "Quitter le plein écran" : "Immersion complète";
     fullscreen.setAttribute("aria-label", label);
     fullscreen.title = label;
     fullscreen.querySelector(".fullscreen-label").textContent = label;
   }
   fullscreen.addEventListener("click", async () => {
+    if (presentationActive()) { exitPresentation(); syncFullscreen(); return; }
     try {
       if (currentFullscreen()) {
         const exit = document.exitFullscreen || document.webkitExitFullscreen;
         if (exit) await exit.call(document);
       } else {
-        const root = document.documentElement;
         const enter = root.requestFullscreen || root.webkitRequestFullscreen;
-        if (!enter) { notice("Le plein écran n’est pas disponible sur ce navigateur."); return; }
+        if (!enter) { enterPresentation(); syncFullscreen(); return; }
         await enter.call(root);
       }
       syncFullscreen();
     } catch (_) {
-      notice("Le navigateur n’a pas autorisé le plein écran.");
+      if (!currentFullscreen()) enterPresentation();
       syncFullscreen();
     }
   });
   document.addEventListener("fullscreenchange", syncFullscreen);
   document.addEventListener("webkitfullscreenchange", syncFullscreen);
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && presentationActive() && !document.querySelector("dialog[open]")) {
+      exitPresentation(); syncFullscreen();
+    }
+  });
   syncFullscreen();
 })();

@@ -7,9 +7,16 @@
   // Chaque visite démarre à une phase différente de la dérive du ciel.
   root.style.setProperty("--galaxy-duration", (30 + Math.random() * 18).toFixed(1) + "s");
   root.style.setProperty("--galaxy-delay", (-Math.random() * 28).toFixed(1) + "s");
-  let revealed = reduced.matches, inView = false, eligible = false;
+  let revealed = reduced.matches, opacity = reduced.matches ? 1 : 0, inView = false, eligible = false;
+  function prepareFilm() {
+    if (film.hasAttribute("src")) return;
+    film.preload = "auto";
+    film.src = film.dataset.src;
+    film.load();
+  }
   function syncFilm() {
     const next = revealed && inView && !document.hidden;
+    frame.hidden = !reduced.matches && opacity <= 0.001;
     frame.inert = !revealed && !reduced.matches;
     if (next === eligible) return;
     eligible = next;
@@ -19,7 +26,9 @@
     } else if (!next) film.pause();
   }
   document.addEventListener("zetoiles-sequence", event => {
-    revealed = event.detail.film >= .94 || reduced.matches;
+    opacity = event.detail.film;
+    if (event.detail.view > .85 || reduced.matches) prepareFilm();
+    revealed = opacity >= .94 || reduced.matches;
     if (event.detail.view < 1.3 && !reduced.matches && film.currentTime > 0) {
       film.currentTime = 0;
     }
@@ -36,6 +45,7 @@
   } else {
     inView = true;
   }
+  if (reduced.matches) prepareFilm();
   syncFilm();
   document.addEventListener("visibilitychange", syncFilm);
   reduced.addEventListener("change", syncFilm);

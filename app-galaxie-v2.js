@@ -23,7 +23,7 @@ const figures=charts.map(c=>{
  return {...c,stars,edges:c.edges.map(([a,b])=>[index(a),index(b)]),anchor:index(c.anchor)};
 });
 let width=0,height=0,angle=0,goal=0,clock=0,last=0,preview=-1,selected=-1,points=[],targets=[],originTrigger=null,pointerDown=null;
-let layout=[],figureSize=36,starLayer=null,starSpan=0,twinkles=[],hoverPoint=null,lastSkyAngle=NaN;
+let layout=[],figureSizes=[],starLayer=null,starSpan=0,twinkles=[],hoverPoint=null,lastSkyAngle=NaN;
 const MAX_ANGLE=.30,MAX_TURN_RATE=.24;
 const layoutSeed=Math.floor(Math.random()*4294967296);
 let seed=29173;
@@ -34,40 +34,51 @@ function centerAt(p,a){
  return [width/2+x,height/2+y];
 }
 function buildLayout(){
- // Placement libre sur la carte, stable pendant la visite.
+ // Échantillonnage sur toute la page. Les figures déjà placées repoussent
+ // les suivantes, sans imposer de cercle ni de rangées.
  let state=layoutSeed;
  const rand=()=>{state=(state*1664525+1013904223)>>>0;return state/4294967296;};
  const frame=stage.getBoundingClientRect();
- const blocks=[...stage.querySelectorAll(".masthead,.hero-copy,.stage-footer")].map(el=>{
+ const blocks=[...stage.querySelectorAll(".brand,.index-trigger,.hero-copy,.scroll-link")].map(el=>{
   const r=el.getBoundingClientRect();
   return {left:r.left-frame.left,top:r.top-frame.top,right:r.right-frame.left,bottom:r.bottom-frame.top};
  });
- const clear=(x,y,r)=>{
-  if(x<r||x>width-r||y<r||y>height-r)return false;
-  return !blocks.some(b=>x+r>b.left&&x-r<b.right&&y+r>b.top&&y-r<b.bottom);
+ const overlap=(a,b,g)=>a.left<b.right+g&&a.right>b.left-g&&a.top<b.bottom+g&&a.bottom>b.top-g;
+ const bounds=(p,i,size)=>{
+  const xs=figures[i].stars.map(s=>p.x+s.x*size),ys=figures[i].stars.map(s=>p.y+s.y*size);
+  return {left:Math.min(...xs),right:Math.max(...xs),top:Math.min(...ys),bottom:Math.max(...ys)};
  };
- const safe=(p,r)=>[0,MAX_ANGLE/2,MAX_ANGLE].every(a=>{
-  const [x,y]=centerAt(p,a);return clear(x,y,r);
- });
- let size=clamp(Math.min(width,height)*.099,26,98),placed=[];
- for(let pass=0;pass<10;pass++){
-  placed=[];
-  const radius=size*1.35+9,spacing=radius*(1.9-pass*.07);
-  for(let i=0;i<figures.length;i++){
-   let found=null;
-   for(let n=0;n<500;n++){
-    const p={x:rand()*width,y:rand()*height};
-    if(!safe(p,radius))continue;
-    if(placed.some(q=>Math.hypot(p.x-q.x,p.y-q.y)<spacing))continue;
-    found=p;break;
+ const order=figures.map((_,i)=>i);
+ for(let i=order.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[order[i],order[j]]=[order[j],order[i]];}
+ const base=clamp(Math.min(width,height)*.099,26,98);
+ const variation=figures.map(()=>.87+rand()*.23);
+ let result=[],sizes=[];
+ for(let pass=0;pass<14;pass++){
+  result=Array(figures.length).fill(null);sizes=variation.map(v=>base*v*Math.pow(.88,pass));
+  const occupied=[];
+  for(const i of order){
+   const candidates=[];
+   for(let n=0;n<650;n++){
+    const p={x:rand()*width,y:rand()*height},box=bounds(p,i,sizes[i]);
+    if(box.left<14||box.right>width-14||box.top<14||box.bottom>height-14)continue;
+    if(blocks.some(b=>overlap(box,b,20))||occupied.some(q=>overlap(box,q.box,24)))continue;
+    let distance=1,alignment=0;
+    for(const q of occupied){
+     const dx=Math.abs(p.x-q.p.x)/width,dy=Math.abs(p.y-q.p.y)/height;
+     distance=Math.min(distance,Math.hypot(dx,dy));
+     alignment=Math.max(alignment,Math.max(0,1-dx/.075)*.085,Math.max(0,1-dy/.09)*.085);
+    }
+    candidates.push({p,box,score:distance-alignment+rand()*.035});
    }
-   if(!found)break;
-   placed.push(found);
+   if(!candidates.length)break;
+   candidates.sort((a,b)=>b.score-a.score);
+   const pool=occupied.length?Math.max(1,Math.ceil(candidates.length*.12)):candidates.length;
+   const chosen=candidates[Math.floor(rand()*pool)];
+   result[i]=chosen.p;occupied.push(chosen);
   }
-  if(placed.length===figures.length)break;
-  size*=.87;
+  if(occupied.length===figures.length)break;
  }
- layout=placed;figureSize=size;
+ layout=result;figureSizes=sizes;
 }
 function makeStarLayer(){
  // Trame haute définition mise en cache pour conserver des étoiles nettes sans recalcul coûteux.
@@ -110,7 +121,7 @@ function positions(){
  return layout.map((p,i)=>{
   const [x,y]=centerAt(p,angle);
   return figures[i].stars.map(s=>{
-   const [rx,ry]=rotate(s.x*figureSize,s.y*figureSize,angle);return [x+rx,y+ry];
+   const [rx,ry]=rotate(s.x*figureSizes[i],s.y*figureSizes[i],angle);return [x+rx,y+ry];
   });
  });
 }
@@ -346,6 +357,7 @@ function render(t){
 addEventListener("scroll",updateScroll,{passive:true});addEventListener("resize",resize);
 reduced.addEventListener("change",()=>{updateScroll();hidePreview();draw();});
 resize();requestAnimationFrame(render);
+
 
 
 

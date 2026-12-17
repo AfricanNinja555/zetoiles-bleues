@@ -2,10 +2,83 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Zétoiles bleues — La BD interactive</title>
-  <script>location.replace("bd.html" + location.search + location.hash);</script>
-  <noscript><meta http-equiv="refresh" content="0;url=bd.html"></noscript>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080d20">
+  <meta name="description" content="Explorez les univers de costumes et d’équipements pour enfants de Zétoiles bleues.">
+  <title>Zétoiles bleues — Ciel illustré</title>
+  <link rel="preload" href="ciel-dessine-v1.webp" as="image">
+  <link rel="stylesheet" href="style.css">
+  <script src="worlds.js?v=canva-768p-1" defer></script>
+  <link rel="stylesheet" href="ciel-bd.css">
+  <script src="app-ciel-bd.js" defer></script>
 </head>
-<body><a href="bd.html">Ouvrir la BD interactive</a></body>
+<body>
+  <div class="sky-backdrop" aria-hidden="true">
+    <div class="sky-photo"></div>
+    <canvas id="sky"></canvas>
+    <div class="sky-shade"></div>
+  </div>
+  <main>
+    <section class="sky-journey" id="carte" aria-label="Carte céleste interactive">
+      <div class="sky-stage" id="sky-stage">
+        <header class="masthead">
+          <a class="brand" href="#carte" aria-label="Zétoiles bleues, retour à la carte">
+            <svg viewBox="0 0 42 36" aria-hidden="true"><path d="M2 12l12 3M1 21l13-2M5 28l10-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M27 3l3.5 9.5 10 1.3-7.5 7 2 11-9.5-5.8-9 5 2.8-10.4-7-7.2 10.1-.6z" fill="#ffcc3b" stroke="#a9d5ff" stroke-width="1.7" stroke-linejoin="round"/></svg>
+            <span>Zétoiles bleues</span>
+          </a>
+          <button class="index-trigger" id="index-trigger" type="button" aria-haspopup="dialog">
+            <span>Les univers</span>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 6h12M4 10h12M4 14h12" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg>
+          </button>
+        </header>
+        <div id="constellation-targets" aria-label="Univers à explorer"></div>
+        <div class="hover-preview" id="hover-preview" hidden aria-hidden="true">
+          <div class="hover-media"><img id="hover-image" alt=""><video id="hover-video" muted playsinline loop preload="none" aria-hidden="true"></video></div>
+          <div><strong id="hover-name"></strong><span id="hover-style"></span></div>
+        </div>
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="live-dot"></span> Carte céleste</p>
+          <h1>Découvrez les univers</h1>
+          <p class="hero-instruction">Survolez une constellation pour voir le costume, puis cliquez pour le découvrir.</p>
+        </div>
+        <div class="stage-footer">
+          <a class="scroll-link" href="#publicite">
+            <span class="scroll-icon" aria-hidden="true"><span></span></span>
+            <span>Défiler vers le film</span>
+          </a>
+        </div>
+      </div>
+    </section>
+    <section id="publicite" class="ad-section" aria-labelledby="ad-title">
+      <div class="ad-inner">
+        <p class="eyebrow"><span class="live-dot"></span> Zétoiles bleues</p>
+        <h2 id="ad-title">Le film publicitaire</h2>
+        <div class="ad-frame" id="ad-frame">
+          <div class="ad-placeholder"><span class="frame-mark" aria-hidden="true">✦</span><p>Vidéo à venir</p></div>
+        </div>
+        <a class="back-link" href="#carte">↑ Retour à la carte céleste</a>
+      </div>
+    </section>
+  </main>
+  <dialog id="world-index" class="index-dialog" aria-labelledby="index-title">
+    <div class="dialog-top"><h2 id="index-title">Les univers</h2><button class="close-control" id="index-close" type="button" aria-label="Fermer la liste">×</button></div>
+    <div id="index-list"></div>
+  </dialog>
+  <dialog id="world-detail" class="detail-dialog" aria-labelledby="detail-title">
+    <div class="detail-top"><button class="back-control" id="detail-back" type="button">← Carte céleste</button><button class="close-control" id="detail-close" type="button" aria-label="Fermer l’univers">×</button></div>
+    <div class="detail-content">
+      <div class="detail-media"><img id="detail-poster" alt=""><video id="detail-video" playsinline controls preload="none"></video></div>
+      <div class="detail-copy">
+        <p class="eyebrow" id="detail-style"></p>
+        <h2 id="detail-title"></h2>
+        <p id="detail-description"></p>
+        <p class="kit-label">Équipement présenté</p>
+        <p id="detail-kit"></p>
+        <p class="media-note" id="detail-note" hidden></p>
+      </div>
+    </div>
+  </dialog>
+</body>
 </html>
+
+

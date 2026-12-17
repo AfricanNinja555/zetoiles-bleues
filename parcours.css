@@ -316,3 +316,6 @@ html.presentation-mode .film-repere{top:332dvh}
  .chapter-await{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
  .chapter-await.chapter-visible,.chapter-await:focus-within{opacity:1;transform:none}
 }
+/* Les commandes du film restent sous les commandes d’immersion. */
+.film-actions{top:max(68px,calc(env(safe-area-inset-top) + 52px));right:max(20px,env(safe-area-inset-right))}
+@media(max-width:700px){.film-actions{top:max(58px,calc(env(safe-area-inset-top) + 48px));right:10px}}

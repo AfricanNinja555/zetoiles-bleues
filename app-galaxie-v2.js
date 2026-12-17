@@ -149,12 +149,12 @@ function updateScroll(){
  goal=reduced.matches?0:MAX_ANGLE*smooth(0,1.02,view);
  // La carte occupe le premier écran complet. Chaque scène suivante
  // dispose de sa propre plage de défilement, sans fondu superposé.
- mapVisibility=reduced.matches?1:1-smooth(.83,1.02,view);
- const logo=reduced.matches?1:smooth(1.05,1.32,view)*(1-smooth(1.78,2.00,view));
- const film=reduced.matches?1:smooth(2.07,2.30,view)*(1-smooth(3.02,3.22,view));
- const ink=reduced.matches?1:smooth(1.13,1.65,view);
- const trail=reduced.matches?1:smooth(1.06,1.37,view);
- const entrance=reduced.matches?1:smooth(1.05,1.34,view);
+ mapVisibility=reduced.matches?1:1-smooth(.79,.98,view);
+ const logo=reduced.matches?1:smooth(.99,1.20,view)*(1-smooth(2.02,2.22,view));
+ const film=reduced.matches?1:smooth(2.30,2.50,view)*(1-smooth(3.45,3.68,view));
+ const ink=reduced.matches?1:smooth(1.05,1.57,view);
+ const trail=reduced.matches?1:smooth(.99,1.27,view);
+ const entrance=reduced.matches?1:smooth(.99,1.25,view);
  const root=document.documentElement;
  root.style.setProperty("--map-opacity",String(mapVisibility));
  root.style.setProperty("--logo-opacity",String(logo));

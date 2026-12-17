@@ -27,8 +27,8 @@
   document.addEventListener("zetoiles-sequence", event => {
     opacity = event.detail.film;
     if (event.detail.view > 1.65 || reduced.matches) prepareFilm();
-    revealed = (event.detail.view >= 2.28 && opacity >= .98) || reduced.matches;
-    if (event.detail.view < 1.95 && !reduced.matches && film.currentTime > 0) film.currentTime = 0;
+    revealed = (event.detail.view >= 2.48 && opacity >= .98) || reduced.matches;
+    if (event.detail.view < 2.17 && !reduced.matches && film.currentTime > 0) film.currentTime = 0;
     syncFilm();
   });
   if ("IntersectionObserver" in window) {

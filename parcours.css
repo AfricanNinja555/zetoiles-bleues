@@ -145,10 +145,10 @@ html.presentation-mode .film-repere{top:200vh;top:200dvh}
 
 
 /* Chaque étape possède son écran de lecture. */
-#experience .sky-journey{height:425vh;height:425svh}
-html.presentation-mode #experience .sky-journey{height:425vh;height:425dvh}
-.film-repere,html.presentation-mode .film-repere{top:230vh;top:230svh}
-html.presentation-mode .film-repere{top:230dvh}
+#experience .sky-journey{height:480vh;height:480svh}
+html.presentation-mode #experience .sky-journey{height:480vh;height:480dvh}
+.film-repere,html.presentation-mode .film-repere{top:250vh;top:250svh}
+html.presentation-mode .film-repere{top:250dvh}
 :root{--logo-turn:0deg;--logo-ink:1;--logo-trail-ink:1}
 .logo-lockup{
   transform:scale(var(--logo-scale)) rotate(var(--logo-turn));
@@ -198,3 +198,7 @@ html.presentation-mode .film-repere{top:230dvh}
   .scene-content{opacity:1;transform:none}
 }
 
+
+/* Le tracé se révèle lettre après lettre. */
+.logo-writing use{stroke-dasharray:1;stroke-dashoffset:calc(1 - clamp(0,calc(var(--logo-ink)*1.45 - var(--glyph-index)*.03),1))}
+@media(prefers-reduced-motion:reduce){.logo-writing use{stroke-dasharray:none;stroke-dashoffset:0}}

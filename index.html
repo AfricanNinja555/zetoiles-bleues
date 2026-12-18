@@ -11,7 +11,7 @@
   <script src="equipe19.js" defer></script>
   <link rel="stylesheet" href="ciel-galaxie-v2.css?v=16">
   <link rel="stylesheet" href="parcours.css?v=17">
-  <script src="carte19.js" defer></script>
+  <script src="carte22.js" defer></script>
   
   
   <noscript><style>
@@ -323,6 +323,33 @@ html.peek #bar,#bar:has(:focus-visible){opacity:1;transform:none;pointer-events:
  #histoire .papier .chart-row{grid-template-columns:4em minmax(20px,1fr) 5.7em}
 }
 
+
+/* The stage stays inside the viewport. Only the current scene can be seen. */
+html,body,#experience,html.presentation-mode #experience{height:100%;margin:0;overflow:hidden!important}
+#experience #carte,html.presentation-mode #experience #carte{height:100%;width:100%;position:absolute;inset:0}
+#experience #sky-stage,html.presentation-mode #experience #sky-stage{position:absolute;inset:0;height:100%;width:100%;overflow:hidden}
+#experience #sky-stage :is(#map-layer,#ouverture,#publicite){position:absolute;inset:0;width:100%;height:100%;margin:0}
+#film-repere{display:none}
+#experience #ouverture,#experience #publicite{opacity:0;visibility:hidden;pointer-events:none}
+html:is([data-scene=logo],[data-scene=film],[data-scene=bd]) #map-layer{visibility:hidden;pointer-events:none}
+html[data-scene=logo] #experience #ouverture{visibility:visible;opacity:1;--logo-ink:1;--logo-trail-ink:1;--logo-scale:1;--logo-turn:0deg}
+html[data-scene=film] #experience #publicite{visibility:visible;opacity:1;pointer-events:auto;background:#040818;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+#publicite #main-film{min-width:0;min-height:0;width:100%;height:100%;object-fit:contain;z-index:1}
+#publicite .film-tag,#publicite .film-actions{z-index:3}
+#ouverture .logo-lockup{width:min(580px,78vw,85vh)}
+#ouverture .opening-logo{max-height:80vh}
+#ouverture .logo-writing,#ouverture .logo-trails{stroke-dasharray:none;stroke-dashoffset:0}
+#ouverture .logo-writing use{stroke-dashoffset:0}
+#ouverture .logo-trails path{stroke-dasharray:1;stroke-dashoffset:0}
+@keyframes arrive22{from{opacity:0;transform:translate(-5%,3%) rotate(-5deg) scale(.8)}to{opacity:1;transform:none}}
+@keyframes trace22{from{stroke-dashoffset:1;opacity:0}to{stroke-dashoffset:0;opacity:1}}
+@keyframes light22{from{opacity:.2}to{opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+ html[data-scene=logo] #ouverture .logo-lockup{animation:arrive22 .52s cubic-bezier(.17,.79,.18,1.12) both}
+ html[data-scene=logo] #ouverture .logo-writing use{animation:trace22 .4s calc(.14s + var(--glyph-index) * .031s) both}
+ html[data-scene=logo] #ouverture .logo-trails path{animation:trace22 .48s both}
+ html[data-scene=film] #publicite{animation:light22 .3s ease-out both}
+}
 </style></head>
 <body>
   <div class="sky-backdrop" aria-hidden="true">
@@ -596,10 +623,12 @@ el('pilot-save').onclick=()=>put('pilot-result','À inscrire au compte rendu · 
 const movies=[film,client,making],homes=movies.map(v=>v.parentNode);
 let pos=0,mini=null,active=null,anim=0,fold=null,locked=0;
 const mobile=()=>matchMedia('(max-width:740px),(orientation:portrait)').matches;
-const parts=()=>reduce.matches?[0,0,1,2]:[0,.96,2.25,3.55];
-function scrollToPart(s,instant){
- const target=root.classList.contains('presentation-mode')?main:window;
- target.scrollTo({top:parts()[s]*el('map-layer').clientHeight,behavior:reduce.matches||instant?'instant':'smooth'});
+function scrollToPart(s){
+ const phase=['carte','rotation','logo','film'][s]||'bd';
+ root.dataset.scene=phase;
+ el('map-layer').inert=s>=2;
+ el('ouverture').setAttribute('aria-hidden',String(s!==2));
+ window.dispatchEvent(new Event('zb-scene'));
 }
 const soundButton=el('sound-toggle');
 let wanted=true,fade=0,request=0;
@@ -676,7 +705,7 @@ film.onvolumechange=()=>{put('film-sound',film.muted?'Activer le son':'Couper le
 el('film-sound').onclick=()=>{filmPreference=film.muted=!film.muted;if(film.paused)playFilm()};
 el('film-skip').onclick=()=>{film.pause();go(4)};
 function frame(){
- const frame=el('publicite');frame.hidden=pos<3&&!reduce.matches;frame.inert=pos!==3;el('carte').inert=pos>=4;
+ const frame=el('publicite');frame.hidden=pos!==3;frame.inert=pos!==3;el('carte').inert=pos>=4;
 }
 function fit(){
  if(!active)return;
@@ -725,7 +754,7 @@ function go(next,instant=false){
  const leaving=before===3?film:old?.querySelector('video');
  if(leaving&&next!==before){if(next>=4)shrink(leaving);else leaving.pause()}
  pos=next;music();root.classList.toggle('screening',pos===3);if(pos<4||before<4)peek(false);active=next<4?null:pages[next-4];
- root.classList.toggle('reading',!!active);bar.hidden=!active;frame();
+ root.classList.toggle('reading',!!active);bar.hidden=!active;frame();scrollToPart(next);
  if(active){
   if(old&&old!==active)old.inert=true;
   active.hidden=false;active.inert=false;active.classList.add('visible18','anime');active.scrollTop=0;
@@ -738,7 +767,7 @@ function go(next,instant=false){
   active.querySelectorAll('img').forEach(img=>img.loading='eager');
  }else{
   if(old)old.hidden=true;
-  scrollToPart(next,instant||!!old);
+
   if(next===2)prepare();
   if(next===3&&film.paused&&!film.ended&&!reduce.matches)playFilm();
  }
@@ -760,7 +789,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>a.onclick=e=>{e.preventDefa
 let last=-Infinity,total=0,direction=0,latched=false;
 function modal(){return document.querySelector('dialog[open]')||document.fullscreenElement?.tagName==='VIDEO'}
 function internal(d){return active&&active.scrollHeight-active.clientHeight>3&&(d>0?active.scrollTop+active.clientHeight<active.scrollHeight-3:active.scrollTop>3)}
-function advance(d){if(performance.now()<locked)return;locked=performance.now()+(reduce.matches?160:440);go(pos+d)}
+function advance(d){if(performance.now()<locked)return;locked=performance.now()+(reduce.matches?160:pos===1&&d>0?800:380);go(pos+d)}
 addEventListener('wheel',e=>{
  if(modal()||e.ctrlKey||Math.abs(e.deltaY)<Math.abs(e.deltaX)||!e.deltaY)return;
  const d=Math.sign(e.deltaY),now=performance.now();

@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="parcours.css?v=17">
   <script src="carte19.js" defer></script>
   
-  <script src="ambiance.js?v=8" defer></script>
+  
   <noscript><style>
     #experience .sky-journey{height:auto}
     #experience .sky-stage{position:relative;height:auto;overflow:visible}
@@ -164,6 +164,165 @@ html.reading #histoire{display:block}
  #experience .map-layer,#experience .logo-reveal,#experience .feature-film{position:relative;height:100dvh;inset:auto}
 }
 
+/* Lecture sans bandeau permanent */
+#histoire{bottom:0;background:#10142d}
+#bar{transform:translateY(105%);opacity:0;pointer-events:none;transition:opacity .2s,transform .28s cubic-bezier(.17,.8,.26,1);padding-bottom:env(safe-area-inset-bottom);height:calc(var(--barH) + env(safe-area-inset-bottom));background:#0b1230f7}
+html.peek #bar,#bar:has(:focus-visible){opacity:1;transform:none;pointer-events:auto}
+#progress{display:none;pointer-events:none;position:fixed;inset:auto auto 0 0;background:linear-gradient(90deg,#ff8228,#ffae38);height:3px;box-shadow:0 -1px 8px #ff8a2c90;z-index:1550;transition:width .48s}
+.reading #progress{display:block}
+#progress:after{content:'';position:absolute;right:0;bottom:0;width:5px;height:4px;background:#ffe69a;box-shadow:0 0 11px 3px #ff970e;border-radius:4px}
+#dock{bottom:max(15px,env(safe-area-inset-bottom));transition:bottom .3s}
+.peek #dock,body:has(#bar :focus-visible) #dock{bottom:calc(var(--barH) + 10px + env(safe-area-inset-bottom))}
+.screening #sound-toggle{display:none}
+#histoire .papier{line-height:1.45;font-weight:400;letter-spacing:normal}
+#histoire .papier p{line-height:1.46;letter-spacing:normal}
+#histoire .papier :is(h2,h3,.chiffre,.bulle,.actor span,.echelle19 strong,.stamp19,#basket-total){
+ font-family:Bangers,'Barlow Condensed',Impact,Arial,sans-serif;font-synthesis:none;font-weight:400;letter-spacing:.037em;word-spacing:.06em;line-height:1.09
+}
+#histoire .papier h2,#histoire .papier h3{text-wrap:balance}
+#histoire .papier .bande h2{font-size:4.15cqw;transform:none;text-shadow:none;color:white;letter-spacing:.04em}
+#histoire .papier .bande{padding:1.18cqw 2cqw;gap:1.75cqw}
+#histoire .bande em{flex-shrink:0;max-width:37%;line-height:1.3}
+#histoire .papier .case{color:#0a1630}
+#histoire .papier .case h3{line-height:1.13}
+#histoire .papier .case a{color:#0a285b;line-height:1.45;font-weight:700}
+#histoire .papier .case.soleil a{color:#15112d}
+#histoire .papier .recit{line-height:1.46;background:#fffaec;color:#121428}
+#histoire .papier .recit b{color:#06398e}
+#histoire .papier small{line-height:1.41}
+#histoire .papier .encre h2{line-height:1.04;font-size:6.7cqw;text-shadow:.045em .055em #071237}
+#histoire .papier .encre p{max-width:94%;font-size:1.04em}
+#histoire .papier .bulle{color:#0a1028;line-height:1.14}
+#histoire .papier .actor span{line-height:1.15;padding:.33em .6em}
+#histoire .papier .chart-area h3{letter-spacing:.035em}
+#histoire .papier .sim-metrics strong{letter-spacing:0;font-size:2.35cqw}
+#histoire .papier .sim-metrics span{line-height:1.3}
+#histoire .papier .chart-row{grid-template-columns:5em 1fr 6em}
+#histoire .papier .chart-row b{white-space:nowrap}
+#histoire .papier .revenu>div{background:linear-gradient(transparent,#101345 8%);font-size:.94em}
+#histoire .papier .preuve19>div:first-child a{color:#fff}
+#histoire .papier .registre19 a,#histoire .formules .recit a{color:#092e79}
+#histoire .papier .registre19>div{padding:1.12cqw 2cqw}
+#histoire .papier .registre19 h3{font-size:4cqw}
+#histoire .papier .echelle19 strong{margin:.16em 0;letter-spacing:.035em}
+#histoire .papier .pellicule b{color:#062875}
+#histoire .papier .estrade h3{color:#ffe478}
+#histoire .papier .sim-controls button[aria-pressed=true]{background:#053da7;border-color:#073689;color:#fff}
+#histoire .papier .fond .sim-controls label{font-weight:700}
+#histoire .papier .test em{line-height:1.3}
+#histoire .test .stamp19 small{font:700 1.65cqw/1.26 Manrope,sans-serif;letter-spacing:0;word-spacing:0;max-width:85%;margin:.15em auto}
+#histoire .test .stamp19{padding:.35em}
+#histoire .test .estrade>div:first-child{z-index:1}
+#histoire .papier .chiffre{color:#062b77}
+#histoire .papier .case .jauge i{background:#053da7}
+#histoire .papier #pilot-open{background:#071533;color:#fff;box-shadow:4px 4px #c46c08}
+#histoire .papier .scene{overflow:hidden}
+#histoire .papier .scene img{object-position:center}
+#histoire .papier .duo{gap:.82cqw}
+#histoire .feuille.fold:after{background:linear-gradient(98deg,#0b102b38,transparent 30%,#fff5b87d 86%,#09042838)}
+#histoire .feuille.fold:nth-child(3n):after{background:linear-gradient(172deg,#16132a3a,transparent 40%,#ffe4b86e 95%)}
+@media(min-width:741px) and (orientation:landscape){
+ #histoire .papier .case{padding:1.4cqw 1.8cqw}
+ #histoire .ouverture .duo{grid-template-columns:.88fr 1.12fr}
+ #histoire .ouverture .debut{min-height:33cqw}
+ #histoire .ouverture .actor{left:52%;height:100%;bottom:-2%}
+ #histoire .ouverture .debut .bulle{top:5%;right:2%;font-size:1.55cqw}
+ #histoire .gamme .papier .recit b{display:inline-block;margin:0 .4em 0 .8em}
+ #histoire .gamme .papier .recit b:first-child{margin-left:0}
+ #histoire .gamme .ruban{font-size:.95em}
+ #histoire #page-3 .papier{grid-template-columns:70fr 30fr}
+ #histoire #page-3 .duo{gap:.6cqw}
+ #histoire #page-3 .case{padding:1.1cqw 1.5cqw;font-size:.95em}
+ #histoire #page-3 .case h3{font-size:2.7cqw}
+ #histoire #page-3 .case:nth-child(3){background:#fbad9b}
+ #histoire #page-4 .papier{grid-template-columns:33fr 67fr;grid-template-rows:auto 1fr;grid-template-areas:'hd art' 'copy art'}
+ #page-4 .bande{grid-area:hd;background:#073da6}
+ #page-4 .vitrine{grid-area:art}
+ #page-4 .duo{grid-area:copy}
+ #histoire #page-4 .bande h2{font-size:5.25cqw}
+ #histoire .marche .papier{display:grid;grid-template-columns:58fr 42fr;grid-template-rows:auto 1fr;gap:.8cqw}
+ #histoire .marche .papier>*{margin:0}
+ .marche .bande{grid-column:1/-1}
+ #histoire .marche .duo{grid-template-columns:1fr}
+ #histoire .marche .duo .case{display:grid;grid-template-columns:31% 1fr;align-content:center;align-items:center;column-gap:1.3cqw}
+ .marche .case .chiffre{grid-column:1;grid-row:2/4;font-size:5cqw}
+ .marche .case h3{grid-column:1/-1}
+ .marche .case p,.marche .case a{grid-column:2}
+ #histoire .marche .estrade{align-items:flex-start;background:linear-gradient(145deg,#0c2253,#0b419d 70%,#452675)}
+ #histoire .marche .estrade>div{width:100%;padding:2cqw}
+ #histoire .marche .estrade .actor{height:61%;left:10%;width:80%;bottom:-14%}
+ #histoire .marche .estrade .actor span{bottom:31%}
+ #histoire #page-8 .preuve19{grid-template-columns:39fr 61fr}
+ #histoire #page-8 .preuve19>div:first-child{align-items:start}
+ #histoire #page-8 .ledger>div{padding:.58em 0}
+ #histoire #page-8 .ledger>div:last-child{color:#033580}
+ #histoire #page-8 .duo{grid-template-columns:55fr 45fr}
+ #histoire #page-9 .echelle19{grid-template-columns:54fr 46fr}
+ #histoire #page-9 .echelle19>div:last-child{background:radial-gradient(#ffeaa016 1.8px,transparent 2px) 0 0/9px 9px,#19173f}
+ #histoire #page-10 .papier{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr auto;gap:.75cqw}
+ #histoire #page-10 .papier>*{margin:0}
+ #page-10 .bande{grid-column:1/-1}
+ #page-10 .echelle19{display:contents}
+ #page-10 .echelle19>div{border:4px solid var(--ink)}
+ #page-10 .echelle19>div:first-child{grid-row:2/4;background:repeating-linear-gradient(0deg,#fff3d4 0 36px,#ffe9c2 36px 38px)}
+ #histoire #page-10 .papier .echelle19>div:last-child{background:#083388}
+ #histoire #page-10 .papier .recit{background:#ffcf53}
+ #histoire #page-10 .papier .echelle19 strong{font-size:5cqw}
+ #histoire #page-11 .papier{grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr auto}
+ #page-11 .vitrine{grid-column:1/-1;min-height:0}
+ #page-11 .vitrine img{position:absolute;height:100%;width:100%;object-fit:contain}
+ #page-11 .duo{grid-column:1/-1;grid-template-columns:1fr 1.1fr}
+ #histoire #page-11 .papier{height:100%;grid-template-rows:auto minmax(28cqw,1fr) auto}
+ #histoire #page-11 .vitrine{background:repeating-conic-gradient(at 50% 50%,#13266a 0 4deg,#0b1c54 4deg 12deg)}
+ #histoire .test .estrade h2{font-size:5cqw}
+ #histoire .test .duo{grid-template-columns:1.08fr 1fr}
+ #histoire #page-13 .sim-metrics{gap:.6em}
+ #histoire #page-13 .scenario-buttons button{font-size:.9em}
+ #histoire #page-14 .papier{grid-template-columns:50fr 50fr;grid-template-areas:'pic pic' 'text text';grid-template-rows:auto 1fr}
+ #page-14 .bande{grid-area:pic}
+ #page-14 .vitrine{grid-area:text;grid-column:1;grid-row:2}
+ #page-14 .duo{grid-column:2;grid-row:2}
+ #histoire #page-14 .case{font-size:.9em}
+ #histoire #page-14 .case a{font-size:.82em}
+ #histoire #page-14 .vitrine{background:#ffcc3b}
+ #histoire #page-14 .vitrine .bulle{top:auto;bottom:6%}
+ #histoire #page-16 .papier{grid-template-columns:38fr 62fr}
+ #histoire #page-16 .case.soleil{background:#b4edcf}
+ #histoire #page-16 .bande{background:#06393e}
+ #histoire #page-17 .preuve19{grid-template-columns:1fr 1.35fr}
+ #histoire #page-17 .preuve19>div:first-child{align-items:flex-start}
+ #histoire #page-17 .preuve19 h2{font-size:7.7cqw}
+ #histoire #page-17 .duo{grid-template-columns:1.2fr 1fr}
+ #histoire #page-18 .papier{grid-template-columns:67fr 33fr;grid-template-rows:auto 1fr auto}
+ #page-18 .criteria{display:grid;gap:.6cqw}
+ #page-18 .recit{grid-column:1/-1;display:block;font-size:1em}
+ #histoire #page-18 .criteria .case:nth-child(3){background:#a6e9d3}
+ #histoire #page-19 .papier{grid-template-columns:35fr 65fr;grid-template-areas:'t im' 'asks im';grid-template-rows:auto 1fr}
+ #page-19 .bande{grid-area:t}
+ #page-19 .vitrine{grid-area:im}
+ #page-19 .duo{grid-area:asks}
+ #histoire #page-19 .bande h2{font-size:4.6cqw;color:#ffde60}
+ #histoire #page-20 .cinema{grid-template-columns:1fr 27%}
+ #histoire #page-20 .pellicule{grid-column:2;grid-row:1}
+ #histoire #page-20 .ecran{grid-column:1;grid-row:1}
+}
+@media(max-width:740px),(orientation:portrait){
+ #histoire .papier .bande h2{font-size:clamp(28px,6.6vw,46px)}
+ #histoire .papier .encre h2{font-size:11cqw}
+ #histoire .papier h3,#histoire .papier .registre19 h3{font-size:clamp(23px,5.9vw,38px)}
+ #histoire .papier .bande em{font-size:13px;max-width:none;flex-shrink:1}
+ #histoire .papier .sim-metrics strong{font-size:21px}
+ #histoire .papier .case a{font-size:14px}
+ #histoire .papier .case,#histoire .papier .bande{padding:16px}
+ #histoire .test .stamp19 small{font-size:11px}
+ #histoire .papier .criteria{display:grid;gap:7px}
+ #histoire .papier .recit{padding:15px}
+ #histoire .papier{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+ #histoire .papier .actor span{font-size:clamp(14px,4cqw,24px)}
+ #histoire .papier .sim-controls .scenario-buttons{gap:6px}
+ #histoire .papier .chart-row{grid-template-columns:4em minmax(20px,1fr) 5.7em}
+}
+
 </style></head>
 <body>
   <div class="sky-backdrop" aria-hidden="true">
@@ -187,7 +346,7 @@ html.reading #histoire{display:block}
     </button>
   </div>
   <p id="immersion-status" class="immersion-status" role="status" hidden></p>
-  <audio id="theme-audio" src="zetoiles-ouverture.mp3" preload="auto" loop></audio>
+  <audio id="theme-audio" src="carillon21.mp3" preload="auto" loop></audio>
   <main id="experience">
     <section class="sky-journey" id="carte" aria-label="Carte céleste interactive">
       <span class="film-repere" id="film-repere" aria-hidden="true"></span>
@@ -250,8 +409,8 @@ html.reading #histoire{display:block}
       </div>
     </section>
     <section id="histoire" class="album" aria-labelledby="comic-title"><article class="feuille ouverture" id="page-1" aria-label="1 · Le service" data-part="Le service" hidden><div class="papier"><div class="debut"><div class="encre"><em>Zétoiles bleues</em><h2 id="comic-title">Une envie,<br><strong>un costume</strong></h2>
-<p>Les familles louent chez nous des déguisements, des tenues de cérémonie et du matériel de sport.</p></div><button type="button" data-world="super-heroine" aria-label="Découvrir Super-héroïne" class="actor heroine" style="--hue:#13ccb9"><img src="zb-heroine.webp" alt="Super-héroïne" width="1024" height="1536" loading="lazy"><span>Super-héroïne ↗</span></button><div class="bulle">Et si demain,<br>je faisais du ski ?</div></div>
-<div class="duo"><div class="case ciel"><h3>Pour le temps qu’il faut</h3><p>Les parents choisissent la taille et la durée. Après la fête, ils rapportent le kit. Nous le nettoyons.</p></div><div class="case soleil"><h3>Et quand ça ne va plus ?</h3><p>Nous proposons aussi de racheter les pièces en bon état, de les remettre en état et de les relouer ou de les revendre.</p></div></div></div></article>
+<p>Déguisements, tenues de cérémonie et matériel de sport à louer pour les enfants.</p></div><button type="button" data-world="super-heroine" aria-label="Découvrir Super-héroïne" class="actor heroine" style="--hue:#13ccb9"><img src="zb-heroine.webp" alt="Super-héroïne" width="1024" height="1536" loading="lazy"><span>Super-héroïne ↗</span></button><div class="bulle">Et si demain,<br>je faisais du ski ?</div></div>
+<div class="duo"><div class="case ciel"><h3>Pour le temps qu’il faut</h3><p>Les parents choisissent la taille et la durée. Après la fête, ils rapportent le kit. Nous le nettoyons.</p></div><div class="case soleil"><h3>Et quand ça ne va plus ?</h3><p>Nous rachetons les pièces adaptées, les remettons en état et les proposons à la location ou à la revente.</p></div></div></div></article>
 <article class="feuille gamme" id="page-2" aria-label="2 · Les trois gammes" data-part="Le service" hidden><div class="papier"><div class="bande"><h2>Et demain, je serai…</h2><em>La collection</em></div>
 <div class="casting"><button type="button" data-world="pirate" aria-label="Découvrir Pirate" class="actor pirate" style="--hue:#ff872d"><img src="zb-pirate.webp" alt="Pirate" width="1024" height="1536" loading="lazy"><span>Pirate ↗</span></button><button type="button" data-world="magicienne" aria-label="Découvrir Magicienne" class="actor magicienne" style="--hue:#ed4698"><img src="zb-magicienne.webp" alt="Magicienne" width="1024" height="1536" loading="lazy"><span>Magicienne ↗</span></button><div class="actor ceremonie" style="--hue:#d24952"><img src="zb-ceremonie.webp" alt="Cérémonie" width="1024" height="1536" loading="lazy"><span>Cérémonie</span></div><button type="button" data-world="skieur" aria-label="Découvrir Skieur" class="actor skieur" style="--hue:#40cafa"><img src="zb-skieur.webp" alt="Skieur" width="1024" height="1536" loading="lazy"><span>Skieur ↗</span></button></div>
 <div class="recit"><b>Pour jouer</b> Un tricorne et une carte au trésor, une robe et une baguette. <b>Pour fêter</b> Une veste, un pantalon et un nœud papillon. <b>Pour bouger</b> Une combinaison, des gants et du matériel de ski adapté.</div>
@@ -267,9 +426,9 @@ html.reading #histoire{display:block}
 <div class="duo"><div class="case soleil"><h3>Chez Kiabi</h3><strong class="chiffre" data-n="312">312</strong><p>clients ont souscrit à l’offre de location de vêtements testée en 2022. L’objectif initial était de 300.</p><a href="https://www.kiabi.com/kiabi-data/fr_FR/landing-pages/afbw/pdf/DPEF_Kiabi_2022.pdf#page=23" target="_blank" rel="noopener">Kiabi · DPEF 2022 ↗</a></div>
 <div class="case ciel"><h3>Chez Decathlon</h3><strong class="chiffre" data-n="110" data-unit=" €">110 €</strong><p>pour une saison de ski, avec skis, chaussures et bâtons pour les 6–11 ans. Offre Rhône-Alpes 2025–2026.</p><a href="https://www.decathlon.fr/location-ski-enfant_lp-BJR1QB" target="_blank" rel="noopener">Decathlon · saison 2025–2026 ↗</a></div></div>
 <div class="estrade"><button type="button" data-world="shogun" aria-label="Découvrir Shogun" class="actor shogun" style="--hue:#f34b4b"><img src="zb-shogun.webp" alt="Shogun" width="1024" height="1536" loading="lazy"><span>Shogun ↗</span></button><div><h3>Notre différence</h3><p>Réunir les déguisements, la cérémonie, le sport et la reprise au même endroit, là où les familles font déjà leurs courses.</p><small>Ces résultats appartiennent aux autres enseignes. Reste à mesurer la demande pour notre offre.</small></div></div></div></article>
-<article class="feuille unit" id="page-8" aria-label="8 · Notre modèle en direct" data-part="Zétoiles en action" hidden><div class="papier"><div class="bande"><h2>Que nous rapporte une location ?</h2><em>Vente directe · simulation HT</em></div><div class="preuve19"><div><em>Un kit loué</em><h2>25 €</h2><p>Le prix moyen envisagé pour une location sur notre site, avant tout partenariat.</p></div><div class="ledger"><div>Entretien et contrôle <b>3 €</b></div><div>Transport et préparation <b>4 €</b></div><div>Usure et pertes <b>3 €</b></div><div>Acquisition et paiement en ligne <b>5 €</b></div><div>Reste pour couvrir nos frais fixes <b>10 €</b></div></div></div><div class="duo"><div class="case ciel"><h3>Pourquoi relouer ?</h3><p>Un même kit peut générer plusieurs recettes. Chaque retour permet de vérifier son état et de suivre son coût cumulé.</p></div><div class="case soleil"><h3>Ce qu’il faudra mesurer</h3><p>Combien de sorties avant réforme ? Combien de jours entre deux locations ? Ces deux réponses guideront les achats de stock.</p></div></div></div></article>
+<article class="feuille unit" id="page-8" aria-label="8 · Notre modèle en direct" data-part="Zétoiles en action" hidden><div class="papier"><div class="bande"><h2>Une location, combien pour nous ?</h2><em>Vente directe · simulation HT</em></div><div class="preuve19"><div><em>Un kit loué</em><h2>25 €</h2><p>Le prix moyen envisagé pour une location sur notre site, avant tout partenariat.</p></div><div class="ledger"><div>Entretien et contrôle <b>3 €</b></div><div>Transport et préparation <b>4 €</b></div><div>Usure et pertes <b>3 €</b></div><div>Acquisition et paiement en ligne <b>5 €</b></div><div>Reste pour couvrir nos frais fixes <b>10 €</b></div></div></div><div class="duo"><div class="case ciel"><h3>Pourquoi relouer ?</h3><p>Un même kit peut générer plusieurs recettes. Chaque retour permet de vérifier son état et de suivre son coût cumulé.</p></div><div class="case soleil"><h3>Ce qu’il faudra mesurer</h3><p>Combien de sorties avant réforme ? Combien de jours entre deux locations ? Ces deux réponses guideront les achats de stock.</p></div></div></div></article>
 <article class="feuille unit" id="page-9" aria-label="9 · Notre seuil de rentabilité" data-part="Zétoiles en action" hidden><div class="papier"><div class="bande"><h2>Quand couvrons-nous nos frais ?</h2><em>Scénario web · un mois</em></div><div class="echelle19"><div><h3>Testez le volume</h3><label>Locations par mois <output id="webN"></output><input id="webRange" type="range" min="150" max="800" value="460" step="10"></label><p>Avec 10 € par location et 3 500 € de frais fixes mensuels, l’équilibre se situe à <b>350 locations.</b></p><div class="break"><i id="webbar"></i></div><small>La barre noire marque le seuil d’équilibre.</small></div><div aria-live="polite"><b>Chiffre d’affaires HT simulé</b><strong id="webCA"></strong><p id="webCharges"></p><b>Solde mensuel simulé</b><strong id="webR"></strong></div></div><div class="recit"><b>Hypothèses de travail.</b> Les frais fixes couvrent une enveloppe pour l’équipe, le local et le site. Le solde exclut financement et impôts. Nous n’avons pas encore de ventes réelles à présenter.</div></div></article>
-<article class="feuille unit" id="page-10" aria-label="10 · La capacité de déploiement" data-part="Zétoiles en action" hidden><div class="papier"><div class="bande"><h2>Peut-on servir dix fois plus de familles ?</h2></div><div class="echelle19"><div><h3>Un comptoir type</h3><p>À 115 locations par mois, un kit occupé six jours, entretien compris, peut sortir cinq fois en trente jours.</p><p><b>23 kits</b> suffiraient sur le papier. Avec 20 % de réserve et un arrondi par site, prévoyons <b>28 kits par magasin.</b></p></div><div><b>Pour 5 magasins</b><strong>140 kits</strong><p>575 locations mensuelles à préparer.</p><b>Pour 50 magasins</b><strong>1 400 kits</strong><p>5 750 locations mensuelles à préparer.</p></div></div><div class="recit"><b>Avant d’ouvrir davantage de sites</b>, vérifions les ruptures par taille et les délais de nettoyage pendant les week-ends de fête. Cette estimation suppose une demande régulière.</div></div></article>
+<article class="feuille unit" id="page-10" aria-label="10 · La capacité de déploiement" data-part="Zétoiles en action" hidden><div class="papier"><div class="bande"><h2>Dix fois plus de familles ?</h2></div><div class="echelle19"><div><h3>Un comptoir type</h3><p>À 115 locations par mois, un kit occupé six jours, entretien compris, peut sortir cinq fois en trente jours.</p><p><b>23 kits</b> suffiraient sur le papier. Avec 20 % de réserve et un arrondi par site, prévoyons <b>28 kits par magasin.</b></p></div><div><b>Pour 5 magasins</b><strong>140 kits</strong><p>575 locations mensuelles à préparer.</p><b>Pour 50 magasins</b><strong>1 400 kits</strong><p>5 750 locations mensuelles à préparer.</p></div></div><div class="recit"><b>Avant d’ouvrir davantage de sites</b>, vérifions les ruptures par taille et les délais de nettoyage pendant les week-ends de fête. Cette estimation suppose une demande régulière.</div></div></article>
 <article class="feuille spread" id="page-11" aria-label="11 · Les retours" data-part="Zétoiles en action" hidden><div class="papier"><div class="bande"><h2>Et s’il manque une pièce ?</h2></div><div class="vitrine"><img loading="lazy" src="plan-pilote.webp" width="1672" height="941" alt="Le responsable étudie le comptoir, une employée scanne un casque de déguisement et une enfant joue à la pompière."></div><div class="duo"><div class="case ciel"><h3>Au retrait</h3><p>Le comptoir vérifie le contenu avec la famille. Elle reçoit la date de retour, la liste des pièces et les conditions en cas de perte.</p></div><div class="case soleil"><h3>Au retour</h3><p>Une pièce manque ? Le kit reste hors location, notre équipe contacte la famille. Un spécialiste valide le matériel sportif avant sa remise en service.</p></div></div></div></article>
 <article class="feuille test" id="page-12" aria-label="12 · Le pilote proposé" data-part="Pour Carrefour" hidden><div class="papier"><div class="estrade"><div><em>Proposition de pilote exclusif</em><h2>5 hypermarchés<br><strong>4 mois</strong></h2><p>Paris, Lille, Lyon, Bordeaux et Toulouse. Un site par métropole, à choisir ensemble.</p></div><div class="stamp19">0 €<small>d’installation<br>pour Carrefour</small></div></div>
 <div class="duo"><div class="case ciel"><h3>Notre engagement</h3><p>Zétoiles bleues finance l’installation du comptoir, fournit le stock et forme les équipes. Nous gérons l’entretien, les relances et le suivi des pièces manquantes.</p></div><div class="case soleil"><h3>Votre engagement</h3><p>Carrefour choisit l’emplacement et un référent par site. Nous convenons ensemble du temps en magasin, de la garantie éventuelle et des conditions de retour.</p></div></div>
@@ -310,13 +469,13 @@ html.reading #histoire{display:block}
 <div class="vitrine"><img src="zb-atelier.webp" width="1672" height="941" loading="lazy" alt="Une couturière répare l’étoile de la cape avant de la remettre sur le portant."><em>Quelques points plus tard…</em></div>
 <div class="duo"><div class="case soleil"><h3>Reprendre et réparer</h3><p>Nous proposons de racheter les articles en bon état aux familles. Après contrôle, entretien et réparation, les pièces conformes repartent en location ou en vente.</p></div><div class="case ciel"><h3>Compter les usages</h3><p>En 2025, la seconde main représentait 7,2 % des volumes de textiles, linge et chaussures vendus en France. Suivons les pièces relouées, les lavages et les transports.</p><a href="https://pro.refashion.fr/actualite/filiere/barometre-annuel-refashion-2025" target="_blank" rel="noopener">Refashion · 2025 ↗</a></div></div></div></article>
 <article class="feuille image" id="page-17" aria-label="17 · L’image de marque" data-part="Engagements" hidden><div class="papier"><div class="bande"><h2>Une longueur d’avance</h2></div><div class="preuve19"><div><em>Carrefour Seconde Vie</em><h2>6,9 M€</h2><p>de chiffre d’affaires en 2025 sur des catégories comme le high-tech, les accessoires et le petit électroménager.</p><a target="_blank" rel="noopener" href="https://www.carrefour.com/sites/default/files/2026-04/CFR2025_URD_FR_PDF_MEL_270326.pdf#page=146">Carrefour · document d’enregistrement universel 2025, p. 146 ↗</a></div><div><h3>La promesse aux familles</h3><p>« Chez Carrefour, quand mon enfant change de passion, je peux aussi changer d’équipement. »</p><small>Signature proposée pour la campagne. Les 6,9 M€ concernent uniquement l’achat-revente existant.</small></div></div><div class="duo"><div class="case ciel"><h3>Pendant le pilote</h3><p>Vous choisissez les sites et les assortiments avec nous. L’exclusivité proposée couvre ces cinq sites pendant quatre mois.</p></div><div class="case soleil"><h3>Après le pilote</h3><p>Vous repartez avec les demandes par taille, les taux de retour et les coûts par comptoir pour décider avant de déployer.</p></div></div></div></article>
-<article class="feuille spread" id="page-18" aria-label="18 · Les critères de décision" data-part="La décision" hidden><div class="papier"><div class="bande"><h2>Faut-il ouvrir le prochain comptoir ?</h2></div><div class="vitrine"><img loading="lazy" src="plan-deploiement.webp" width="1672" height="941" alt="Un basketteur saute, une enfant en dragon court et une jeune pilote lève son casque."></div><div class="recit"><b>Nos conditions pour étendre le test</b> Au moins 100 locations par mois et par site, 95 % de kits complets rendus à temps parmi ceux attendus et un solde positif pour le magasin après ses coûts. À deux mois, ajustons le stock. À quatre mois, comparons les résultats aux magasins témoins avant toute extension.</div></div></article>
+<article class="feuille spread" id="page-18" aria-label="18 · Les critères de décision" data-part="La décision" hidden><div class="papier"><div class="bande"><h2>Ouvrir un autre comptoir ?</h2></div><div class="vitrine"><img loading="lazy" src="plan-deploiement.webp" width="1672" height="941" alt="Un basketteur saute, une enfant en dragon court et une jeune pilote lève son casque."></div><div class="criteria"><div class="case ciel"><h3>100 locations</h3>au minimum par magasin et par mois.</div><div class="case soleil"><h3>95 % des kits</h3>rendus complets et à temps.</div><div class="case ciel"><h3>Un solde positif</h3>après les coûts du magasin.</div></div><div class="recit"><b>Seuils proposés.</b> Après deux mois, ajustons le stock. Après quatre mois, comparons les résultats avec les magasins témoins avant de décider.</div></div></article>
 <article class="feuille accord spread inverse" id="page-19" aria-label="19 · La décision" data-part="La décision" hidden><div class="papier"><div class="bande"><h2>À vous d’écrire la suite</h2></div><div class="vitrine"><img loading="lazy" src="plan-final.webp" width="1672" height="941" alt="Un enfant bondit devant le magasin et la directrice contemple une étoile filante."></div><div class="duo"><div class="case ciel"><h3>Quatre mois d’avance</h3><p>Quand une autre enseigne se demandera quelles tenues louer, vous saurez déjà lesquelles les familles ont choisies, rapportées et relouées.</p></div><div class="case soleil"><h3>On réserve les cinq sites ?</h3><p>Un accord de principe, un référent et une date pour chiffrer le test ensemble.</p><button id="pilot-open" type="button">Préparer la décision <span>→</span></button></div></div></div></article>
 <article class="feuille making" id="page-20" aria-label="20 · Le making-of" data-part="Les coulisses" hidden><div class="papier"><div class="bande"><h2>Les coulisses de la BD</h2><em>Après le pitch</em></div><div class="cinema"><div class="pellicule"><div><b>01 · L’idée</b>Partir d’une manche trop courte et suivre la vie d’une cape.</div><div><b>02 · L’image</b>Six décors, six figurines et une étoile pour reconnaître la marque.</div><div><b>03 · Le code</b>Un ciel interactif et des calculs que le directeur peut modifier.</div></div><div class="ecran"><video controls playsinline preload="none" poster="plan-deploiement.webp" id="back19" src="coulisses19.mp4" aria-label="Le making-of de Zétoiles bleues"></video></div></div><div class="recit"><b>Groupe 5</b> Concept et direction artistique de l’équipe. Images générées avec ChatGPT. Figurines et effets en C++ et Cairo, montage avec FFmpeg, musique synthétisée en Python. Site en HTML, CSS et JavaScript sur GitHub Pages.</div></div></article>
 <article class="feuille refs" id="page-21" aria-label="21 · Les sources publiées" data-part="Les coulisses" hidden><div class="papier"><div class="bande"><h2>Les chiffres vérifiés</h2><em>Sources 1 / 2</em></div><div class="registre19"><div><h3>312</h3><div><a href="https://www.kiabi.com/kiabi-data/fr_FR/landing-pages/afbw/pdf/DPEF_Kiabi_2022.pdf#page=23" target="_blank" rel="noopener">Kiabi · DPEF 2022 ↗</a><p>Kiabi, déclaration de performance extra-financière, p. 23. Souscriptions au test de location dans trois magasins, pour une cible de 300.</p></div></div><div><h3>110 €</h3><div><a href="https://www.decathlon.fr/location-ski-enfant_lp-BJR1QB" target="_blank" rel="noopener">Decathlon · saison 2025–2026 ↗</a><p>Decathlon, pack Kids pour les 6–11 ans en Rhône-Alpes, saison 2025–2026. Tarif historique spécifique au ski.</p></div></div><div><h3>82 %</h3><div><a href="https://www.imediacenter.com/article/etude-shopper-trends-2024/" target="_blank" rel="noopener">Shopper Trends · Imediacenter, Publicis Media et Epsilon ↗</a><p>Imediacenter, Publicis Media et Epsilon France. Enquête en ligne, avril 2024, 1 500 responsables des achats, 18–70 ans. Décisions prises sur place, sans mesure du panier additionnel.</p></div></div><div><h3>7,2 %</h3><div><a href="https://pro.refashion.fr/actualite/filiere/barometre-annuel-refashion-2025" target="_blank" rel="noopener">Refashion · 2025 ↗</a><p>Refashion, baromètre 2025. Part en volume des textiles, linge de maison et chaussures de seconde main dans la consommation française.</p></div></div><div><h3>6,9 M€</h3><div><a target="_blank" rel="noopener" href="https://www.carrefour.com/sites/default/files/2026-04/CFR2025_URD_FR_PDF_MEL_270326.pdf#page=146">Carrefour · document d’enregistrement universel 2025, p. 146 ↗</a><p>Carrefour Seconde Vie en France, chiffre d’affaires 2025 sur d’autres catégories. Aucun revenu de notre pilote n’est inclus.</p></div></div></div></div></article>
 <article class="feuille refs formules" id="page-22" aria-label="22 · Les hypothèses du groupe" data-part="Les coulisses" hidden><div class="papier"><div class="bande"><h2>Nos hypothèses de départ</h2><em>Sources 2 / 2</em></div><div class="recit"><b>Projet pédagogique fictif.</b> Aucun contrat, chiffre de vente, avis client ou fournisseur agréé ne vient valider ces hypothèses. Les situations familiales sont scénarisées. Les montants financiers sont exprimés hors taxes.</div><div class="duo"><div class="case ciel"><h3>Cible de volume · +15 %</h3><p>La base de 100 passe à 115 locations par mois et par magasin. 5 × 4 × 115 = 2 300 locations et 230 ventes. Prix et taux inchangés.</p></div><div class="case soleil"><h3>La part de Carrefour</h3><p>20 % × (2 300 × 25 € + 230 × 29 €) = 12 834 € bruts. Après 20 × 250 € de coûts internes estimés, solde de 7 834 €.</p></div></div><div class="duo"><div class="case ciel"><h3>La part de Zétoiles</h3><p>Après commission, coûts variables de 10 € par location et 16 € par vente, puis 5 × 2 500 € d’installation et 20 × 300 € de suivi, il reste 6 156 €. Seuil théorique de 87 locations mensuelles par site.</p></div><div class="case soleil"><h3>Les achats associés</h3><p>2 contacts × 2 300 locations × 25 % × 18 € = 20 700 € de ventes associées possibles. Le taux de 25 % est inventé pour le test et indépendant des 82 % de l’enquête.</p></div></div><div class="recit"><b>Projection réseau</b> 50 sites × 12 mois × (115 × 5 € + 11,5 × 5,80 €) = 385 020 €. Après 250 € de frais internes mensuels par site, il reste 235 020 € avant autres charges. Les cinq villes, le seuil de 95 % et les coûts sont proposés par le groupe.</div><div class="recit"><b>Vente directe</b> 460 × (25 € − 15 €) − 3 500 € = 1 100 € simulés par mois. <b>Stock</b> 115 × 6 / 30 × 1,20 = 27,6 kits par site, arrondis à 28. Ces deux modèles sont indépendants.</div><div class="recit"><b>Références créatives</b> Croquis et images fournis par le groupe. Inspirations visuelles et d’interaction · <a href="https://jitter.video/templates/all/" target="_blank" rel="noopener">Jitter</a> · <a href="https://ysuriadesign.co/" target="_blank" rel="noopener">Ysuria Design</a> · <a href="https://www.contentarchitecture.dev/" target="_blank" rel="noopener">Content Architecture</a>.</div></div></article>
 <dialog id="guide" aria-labelledby="guide-title"><form method="dialog"><button aria-label="Fermer">×</button></form><h2 id="guide-title">Sommaire</h2><a href="#carte"><b>★　Retour au ciel</b></a><a href="#film-repere"><b>▶　L’anniversaire</b></a><a href="#page-1"><b>01　Le service</b></a><a href="#page-2"><b>02　Les trois gammes</b></a><a href="#page-3"><b>03　Les occasions</b></a><a href="#page-4"><b>04　La valeur pour les familles</b></a><a href="#page-5"><b>05　Le parcours client</b></a><a href="#page-6"><b>06　Notre prototype</b></a><a href="#page-7"><b>07　Les indices de demande</b></a><a href="#page-8"><b>08　Notre modèle en direct</b></a><a href="#page-9"><b>09　Notre seuil de rentabilité</b></a><a href="#page-10"><b>10　La capacité de déploiement</b></a><a href="#page-11"><b>11　Les retours</b></a><a href="#page-12"><b>12　Le pilote proposé</b></a><a href="#page-13"><b>13　La commission du pilote</b></a><a href="#page-14"><b>14　Les ventes associées</b></a><a href="#page-15"><b>15　Le réseau Carrefour</b></a><a href="#page-16"><b>16　Le réemploi</b></a><a href="#page-17"><b>17　L’image de marque</b></a><a href="#page-18"><b>18　Les critères de décision</b></a><a href="#page-19"><b>19　La décision</b></a><a href="#page-20"><b>20　Le making-of</b></a><a href="#page-21"><b>21　Les sources publiées</b></a><a href="#page-22"><b>22　Les hypothèses du groupe</b></a></dialog></section></main>
-<nav id="bar" hidden aria-label="Lecture de la BD"><button id="skyBack" aria-label="Retour au ciel">★ <span>Le ciel</span></button><button id="menu">Sommaire</button><output id="part"></output><button type="button" id="prev" aria-label="Planche précédente">←</button><output id="counter" aria-live="polite"></output><button id="next" aria-label="Planche suivante">→</button><button id="wide" aria-label="Plein écran">⛶ <span>Plein écran</span></button><i id="progress"></i></nav>
+<nav id="bar" hidden aria-label="Lecture de la BD"><button id="skyBack" aria-label="Retour au ciel">★ <span>Le ciel</span></button><button id="menu">Sommaire</button><output id="part"></output><button type="button" id="prev" aria-label="Planche précédente">←</button><output id="counter" aria-live="polite"></output><button id="next" aria-label="Planche suivante">→</button><button id="wide" aria-label="Plein écran">⛶ <span>Plein écran</span></button></nav><i id="progress" aria-hidden="true"></i>
 <aside id="dock" aria-label="Vidéo réduite" hidden><div><button id="restore">↖ Agrandir</button><button id="dismiss" aria-label="Fermer la vidéo">×</button></div></aside>
 <button id="index-trigger" hidden>Univers</button>
 <dialog id="pilot-dialog" class="pilot-dialog" aria-labelledby="pilot-title">
@@ -351,6 +510,62 @@ html.reading #histoire{display:block}
     </div>
 <nav id="switch19" class="switch19" aria-label="Changer de personnage"></nav>  </dialog>
 <script>document.addEventListener("DOMContentLoaded",()=>{
+(()=>{
+ const fullscreen=document.getElementById('fullscreen-toggle');
+ function notice(message){const label=document.getElementById('immersion-status');label.textContent=message;label.hidden=false;setTimeout(()=>label.hidden=true,2800)}
+  const root = document.documentElement;
+  const viewport = document.querySelector("main");
+  const currentFullscreen = () => document.fullscreenElement || document.webkitFullscreenElement;
+  const presentationActive = () => root.classList.contains("presentation-mode");
+  function enterPresentation() {
+    const position = window.scrollY;
+    root.classList.add("presentation-mode");
+    viewport.scrollTop = position;
+    window.dispatchEvent(new Event("resize"));
+    notice("Mode présentation activé. Les barres du navigateur peuvent rester visibles.");
+  }
+  function exitPresentation() {
+    const position = viewport.scrollTop;
+    root.classList.remove("presentation-mode");
+    window.scrollTo({ top: position, behavior: "instant" });
+    window.dispatchEvent(new Event("resize"));
+  }
+  function syncFullscreen() {
+    const active = Boolean(currentFullscreen()) || presentationActive();
+    fullscreen.dataset.fullscreen = String(active);
+    const label = presentationActive() ? "Quitter le mode présentation" : active ? "Quitter le plein écran" : "Immersion complète";
+    fullscreen.setAttribute("aria-label", label);
+    fullscreen.title = label;
+    fullscreen.querySelector(".fullscreen-label").textContent = label;
+  }
+  fullscreen.addEventListener("click", async () => {
+    if (presentationActive()) { exitPresentation(); syncFullscreen(); return; }
+    try {
+      if (currentFullscreen()) {
+        const exit = document.exitFullscreen || document.webkitExitFullscreen;
+        if (exit) await exit.call(document);
+      } else {
+        const enter = root.requestFullscreen || root.webkitRequestFullscreen;
+        if (!enter) { enterPresentation(); syncFullscreen(); return; }
+        await enter.call(root);
+      }
+      syncFullscreen();
+    } catch (_) {
+      if (!currentFullscreen()) enterPresentation();
+      syncFullscreen();
+    }
+  });
+  document.addEventListener("fullscreenchange", syncFullscreen);
+  document.addEventListener("webkitfullscreenchange", syncFullscreen);
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && presentationActive() && !document.querySelector("dialog[open]")) {
+      exitPresentation(); syncFullscreen();
+    }
+  });
+  syncFullscreen();
+})();
+
+
 const el=id=>document.getElementById(id),root=document.documentElement,book=el('histoire'),pages=[...book.querySelectorAll('article')],main=el('experience'),bar=el('bar'),dock=el('dock'),guide=el('guide'),theme=el('theme-audio'),film=el('main-film'),client=el('client-film'),making=el('back19'),reduce=matchMedia('(prefers-reduced-motion:reduce)');
 const euros=n=>Math.round(n).toLocaleString('fr-FR')+' €',put=(id,value)=>el(id).textContent=value;
 function simulate(){
@@ -386,7 +601,50 @@ function scrollToPart(s,instant){
  const target=root.classList.contains('presentation-mode')?main:window;
  target.scrollTo({top:parts()[s]*el('map-layer').clientHeight,behavior:reduce.matches||instant?'instant':'smooth'});
 }
-function music(){theme.muted=movies.some(v=>!v.paused&&!v.muted&&v.volume>0)}
+const soundButton=el('sound-toggle');
+let wanted=true,fade=0,request=0;
+try{wanted=localStorage.getItem('zetoiles-music')!=='off'}catch{}
+function allowed(){return pos<3&&wanted&&!document.hidden&&!movies.some(v=>!v.paused&&!v.ended)}
+function markSound(){
+ const on=!theme.paused&&!theme.muted;
+ soundButton.setAttribute('aria-pressed',String(on));
+ soundButton.title=on?'Couper la musique':'Activer la musique';
+ soundButton.setAttribute('aria-label',soundButton.title);
+}
+function silence(){
+ request++;cancelAnimationFrame(fade);theme.muted=true;theme.pause();markSound();
+}
+function music(){
+ if(!allowed()){silence();return}
+ if(!theme.paused)return;
+ const token=++request;
+ theme.volume=0;theme.muted=false;
+ theme.play().then(()=>{
+  if(token!==request)return;
+  if(!allowed()){silence();return}
+  markSound();const start=performance.now();
+  function rise(t){
+   if(token!==request||!allowed())return;
+   const q=Math.min(1,Math.max(0,(t-start)/1100));
+   theme.volume=.32*q;if(q<1)fade=requestAnimationFrame(rise)
+  }
+  fade=requestAnimationFrame(rise);
+ }).catch(markSound)
+}
+soundButton.onclick=()=>{wanted=theme.paused;try{localStorage.setItem('zetoiles-music',wanted?'on':'off')}catch{}music()};
+theme.addEventListener('play',()=>{if(!allowed())silence();else markSound()});
+theme.addEventListener('pause',markSound);
+document.addEventListener('visibilitychange',music);
+for(const type of ['click','keydown'])document.addEventListener(type,e=>{if(pos<3&&!e.target.closest?.('#sound-toggle'))music()});
+let filmPreference=null;
+function playFilm(){
+ silence();prepare();if(film.ended)film.currentTime=0;
+ film.muted=filmPreference??false;
+ film.play().catch(err=>{
+  if(pos!==3||err.name!=='NotAllowedError')return;
+  film.muted=true;film.play().catch(()=>put('film-status','Appuyez sur lecture pour lancer le film.'));
+ })
+}
 function moveVideo(v,target){
  const playing=!v.paused&&!v.ended;
  if(target.moveBefore)target.moveBefore(v,null);else target.appendChild(v);
@@ -404,19 +662,18 @@ function shrink(v){
  const d=dock.getBoundingClientRect();if(!reduce.matches&&r.width)dock.animate([{transform:'translate('+(r.left-d.left)+'px,'+(r.top-d.top)+'px) scale('+r.width/d.width+')'},{transform:'none'}],{duration:500,easing:'cubic-bezier(.2,.8,.2,1)'});
 }
 function prepare(){if(!film.hasAttribute('src'))film.src=film.dataset.src}
-function playFilm(){prepare();if(film.ended)film.currentTime=0;film.play().catch(()=>put('film-status','Appuyez sur lecture pour lancer le film.'))}
 for(const v of movies){
- v.addEventListener('play',()=>{if(mini&&mini!==v)unpack(true);movies.forEach(t=>{if(t!==v)t.pause()});if(v===client)el('voir-film').hidden=true;music()});
+ v.addEventListener('play',()=>{silence();if(mini&&mini!==v)unpack(true);movies.forEach(t=>{if(t!==v)t.pause()});if(v===client)el('voir-film').hidden=true;music()});
  for(const type of ['pause','volumechange','ended'])v.addEventListener(type,music);
  v.addEventListener('ended',()=>{if(mini===v)unpack();if(v===film)put('film-skip','Continuer ↓');if(v===client){put('voir-film','↻ Revoir le parcours');el('voir-film').hidden=false}});
 }
-el('detail-video').addEventListener('play',()=>movies.forEach(v=>v.pause()));
+el('detail-video').addEventListener('play',()=>{unpack(true);movies.forEach(v=>v.pause())});
 el('voir-film').onclick=()=>client.play().catch(()=>el('voir-film').hidden=true);
 el('dismiss').onclick=()=>unpack(true);
 el('restore').onclick=()=>{if(mini)go(homeIndex(mini),true)};
 const homeIndex=v=>v===film?3:pages.indexOf(homes[movies.indexOf(v)].closest('article'))+4;
 film.onvolumechange=()=>{put('film-sound',film.muted?'Activer le son':'Couper le son');el('film-sound').setAttribute('aria-pressed',String(!film.muted))};
-el('film-sound').onclick=()=>{film.muted=!film.muted;if(film.paused)playFilm()};
+el('film-sound').onclick=()=>{filmPreference=film.muted=!film.muted;if(film.paused)playFilm()};
 el('film-skip').onclick=()=>{film.pause();go(4)};
 function frame(){
  const frame=el('publicite');frame.hidden=pos<3&&!reduce.matches;frame.inert=pos!==3;el('carte').inert=pos>=4;
@@ -430,23 +687,32 @@ function fit(){
  const width=book.clientWidth,height=book.clientHeight;
  let w=Math.min(width,height*1.95);
  p.style.width=w+'px';p.style.height=height+'px';
- if(inner.offsetHeight>height+1){
-  for(let i=0;i<4&&inner.offsetHeight>height+1;i++){
-   w*=height/inner.offsetHeight*.995;p.style.width=w+'px';
+ if(Math.max(inner.scrollHeight,inner.offsetHeight)>height+1){
+  for(let i=0;i<7&&Math.max(inner.scrollHeight,inner.offsetHeight)>height+1;i++){
+   w*=height/Math.max(inner.scrollHeight,inner.offsetHeight)*.995;p.style.width=w+'px';
   }
  }
  p.style.left=(width-w)*.5+'px';
 }
 function cleanFold(){
- if(fold){const {p,a,b}=fold;fold=null;a.cancel();b.cancel();p.classList.remove('fold');p.hidden=true;p.style.zIndex='';active.style.zIndex='';active.classList.remove('fold')}
+ if(fold){const {p,a,b}=fold;fold=null;p.style.transformOrigin='';active.style.transformOrigin='';a.cancel();b.cancel();p.classList.remove('fold');p.hidden=true;p.style.zIndex='';active.style.zIndex='';active.classList.remove('fold')}
 }
 function turn(old,p,forward){
  if(!old||reduce.matches){if(old)old.hidden=true;return}
  const flap=forward?old:p,base=forward?p:old;
+ const edge=Number(flap.id.split('-')[1]);
+ const type=[0,2,1,3,4,0,3,1,4,2,0,4,1,3,2,4,0,1,3,2,4][edge-1]??0;
  flap.style.zIndex=5;base.style.zIndex=2;flap.classList.add('fold');
- const frames=[{transform:'rotateY(0deg) skewY(0)',filter:'brightness(1)'},{transform:'rotateY(-38deg) skewY(-2deg)',filter:'brightness(.94)',offset:.52},{transform:'rotateY(-96deg) skewY(-5deg)',filter:'brightness(.7)'}];
- const opts={duration:540,easing:'cubic-bezier(.32,.08,.23,1)',direction:forward?'normal':'reverse',fill:'both'};
- const a=flap.animate(frames,opts),b=base.animate([{filter:'brightness(.67)',transform:'translateX(-2%)'},{filter:'brightness(1)',transform:'none'}],opts);
+ const fronts=[
+  [{transform:'none'},{transform:'rotateY(-34deg) skewY(-2deg)',offset:.48},{transform:'rotateY(-98deg) skewY(-4deg)'}],
+  [{clipPath:'polygon(0 0,151% 0,101% 100%,0 100%)',transform:'none'},{clipPath:'polygon(0 0,73% 0,31% 100%,0 100%)',transform:'translateX(-1%) rotate(-1deg)',offset:.5},{clipPath:'polygon(0 0,0 0,-55% 100%,0 100%)',transform:'translateX(-5%) rotate(-4deg)'}],
+  [{transform:'none'},{transform:'rotateX(28deg) skewX(1deg)',offset:.45},{transform:'rotateX(96deg) skewX(3deg)'}],
+  [{transform:'none'},{transform:'rotate(-4deg) translateX(-8%) rotateY(-12deg)',offset:.4},{transform:'rotate(-13deg) translateX(-115%) rotateY(-14deg)'}],
+  [{clipPath:'polygon(0 0,100% 0,100% 110%,0 150%)'},{clipPath:'polygon(0 0,100% 0,100% 23%,0 77%)',offset:.5},{clipPath:'polygon(0 0,100% 0,100% -50%,0 0)'}]
+ ];
+ flap.style.transformOrigin=['left center','left top','center top','left bottom','right top'][type];
+ const opts={duration:[530,480,520,510,470][type],easing:'cubic-bezier(.36,.03,.24,1)',direction:forward?'normal':'reverse',fill:'both'};
+ const a=flap.animate(fronts[type],opts),b=base.animate([{filter:'brightness(.76)',transform:type===2?'translateY(2%)':'scale(.988)'},{filter:'brightness(1)',transform:'none'}],opts);
  fold={p:old,a,b};a.onfinish=()=>{if(fold?.a===a)cleanFold()};
 }
 function go(next,instant=false){
@@ -458,7 +724,7 @@ function go(next,instant=false){
  else if(next<3)unpack(true);
  const leaving=before===3?film:old?.querySelector('video');
  if(leaving&&next!==before){if(next>=4)shrink(leaving);else leaving.pause()}
- pos=next;active=next<4?null:pages[next-4];
+ pos=next;music();root.classList.toggle('screening',pos===3);if(pos<4||before<4)peek(false);active=next<4?null:pages[next-4];
  root.classList.toggle('reading',!!active);bar.hidden=!active;frame();
  if(active){
   if(old&&old!==active)old.inert=true;
@@ -485,7 +751,7 @@ function link(hash){
  return n>=1&&n<=pages.length?n+3:jump[hash]??0
 }
 el('skyBack').onclick=()=>go(0);
-el('menu').onclick=()=>guide.showModal();
+el('menu').onclick=()=>{peek(false);guide.showModal()};
 el('prev').onclick=()=>go(pos-1);el('next').onclick=()=>go(pos+1);
 el('wide').onclick=()=>el('fullscreen-toggle').click();
 function syncWide(){const t=document.fullscreenElement||root.classList.contains('presentation-mode')?'Réduire':'Plein écran';el('wide').querySelector('span').textContent=t;el('wide').setAttribute('aria-label',t)}
@@ -527,6 +793,24 @@ addEventListener('hashchange',()=>go(link(location.hash),true));
 addEventListener('resize',()=>{if(active)fit();else scrollToPart(pos,true)});
 document.fonts.ready.then(fit);
 book.addEventListener('load',e=>{if(active?.contains(e.target))fit()},true);
+let menuTimer;
+function peek(on){root.classList.toggle('peek',!!active&&on)}
+document.addEventListener('pointermove',e=>{
+ if(e.pointerType==='touch'||!active)return;
+ const margin=root.classList.contains('peek')?bar.offsetHeight+12:18;
+ peek(e.clientY>=innerHeight-margin);
+},{passive:true});
+document.documentElement.addEventListener('pointerleave',()=>peek(false));
+document.addEventListener('pointerdown',e=>{
+ if(!active||e.pointerType!=='touch')return;
+ clearTimeout(menuTimer);
+ if(e.clientY>=innerHeight-52||bar.contains(e.target)){
+  peek(true);menuTimer=setTimeout(()=>peek(false),3600)
+ }else peek(false);
+},{passive:true});
+window.addEventListener('blur',()=>peek(false));
+document.addEventListener('fullscreenchange',()=>peek(false));
+
 history.scrollRestoration='manual';
 go(link(location.hash),true);syncWide();
 
